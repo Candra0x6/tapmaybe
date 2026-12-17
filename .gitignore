@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & build artifacts
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Rust & Anchor build artifacts (includes generated keypairs in target/deploy/)
+target/
+.anchor/
+test-ledger/
+**/*.rs.bk
+
+# Environment & Secrets (NEVER commit secrets or keypairs)
+.env
+.env.*
+!.env.example
+.tapmaybe-keys/
+*.keypair.json
+
+# Runtime data & logs
+apps/web/.data/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# QA / Test artifacts
+coverage/
+playwright-report/
+test-results/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local internal brief
+client.md

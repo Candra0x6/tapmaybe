@@ -1,0 +1,19 @@
+{
+  "name": "tapmaybe-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.4.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @tapmaybe/web dev",
+    "build": "pnpm --filter @tapmaybe/shared build && pnpm --filter @tapmaybe/web build",
+    "lint": "pnpm --filter @tapmaybe/web lint",
+    "typecheck": "pnpm --filter @tapmaybe/shared typecheck && pnpm --filter @tapmaybe/web typecheck && pnpm --filter @tapmaybe/devnet-scripts typecheck",
+    "devnet:setup": "pnpm --filter @tapmaybe/devnet-scripts bootstrap",
+    "devnet:topup": "pnpm --filter @tapmaybe/devnet-scripts topup",
+    "devnet:verify": "pnpm --filter @tapmaybe/devnet-scripts verify"
+  }
+}

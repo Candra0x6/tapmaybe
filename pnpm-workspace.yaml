@@ -1,0 +1,33 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "scripts/*"
+
+overrides:
+  "@solana/web3.js": "^1.99.0"
+
+allowBuilds:
+  "@stellar/stellar-sdk": false
+  bigint-buffer: false
+  blake-hash: false
+  bufferutil: false
+  esbuild: true
+  protobufjs: false
+  tiny-secp256k1: false
+  usb: false
+  utf-8-validate: false
+
+minimumReleaseAgeExclude:
+  - "@next/env@15.5.31"
+  - "@next/eslint-plugin-next@15.5.31"
+  - "@next/swc-darwin-arm64@15.5.31"
+  - "@next/swc-darwin-x64@15.5.31"
+  - "@next/swc-linux-arm64-gnu@15.5.31"
+  - "@next/swc-linux-arm64-musl@15.5.31"
+  - "@next/swc-linux-x64-gnu@15.5.31"
+  - "@next/swc-linux-x64-musl@15.5.31"
+  - "@next/swc-win32-arm64-msvc@15.5.31"
+  - "@next/swc-win32-x64-msvc@15.5.31"
+  - "eslint-config-next@15.5.31"
+  - "lucide-react@1.93.0"
+  - "next@15.5.31"
