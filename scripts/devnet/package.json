@@ -1,0 +1,25 @@
+{
+  "name": "@tapmaybe/devnet-scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bootstrap": "tsx bootstrap.ts",
+    "topup": "tsx topup-vaults.ts",
+    "verify": "tsx verify-pow.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tapmaybe/shared": "workspace:*",
+    "@coral-xyz/anchor": "0.32.1",
+    "@magicblock-labs/ephemeral-rollups-sdk": "0.18.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}
