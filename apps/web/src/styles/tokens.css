@@ -1,0 +1,319 @@
+/* ==========================================================================
+   TapMaybe Design Tokens — 100% Extracted from Genie Studio (geniestudio.app)
+   Light-Mode Airy Consumer Craft · DM Sans (Aeonik Medium twin) + Geist + Geist Mono
+   ==========================================================================
+
+   STRICT AESTHETIC GUARDRAILS (DO NOT VIOLATE):
+   - Pure #FFFFFF canvas with soft sky-ice ambient washes (#FAFDFF -> #E1F1FF -> #F5FAFF)
+   - ZERO grain / noise textures
+   - ZERO backdrop-filter / frosted glass blur
+   - ZERO harsh diffuse black shadows (use soft blue-tinted rgba(4, 69, 144, ...))
+   - Display weights stay refined at 500 (never heavy 700/800 display blocks)
+
+   TOKEN REFERENCE FOR FE-ENG:
+   - Canvas & Neutrals : --color-bg, --color-surface-card (#F9FAFB), --color-surface-soft (#FCFCFD),
+                         --color-surface-muted (#F6F7F8), --color-surface-hover (#EEF0F1),
+                         --color-border-subtle (#E8EAEC), --color-border-hairline (#F4F5F6)
+   - Ink Hierarchy     : --color-ink-primary (#0A0D12), --color-ink-cta (#181D27),
+                         --color-ink-secondary (#535862), --color-ink-muted-aa (#6B7280),
+                         --color-ink-tertiary (#93979F), --color-ink-inverse (#FFFFFF)
+   - Pastel Bento Triad: --bento-sky (#CCE7FF), --bento-mint (#D3F6E3), --bento-lilac (#F1E6FF),
+                         --bento-sky-ice (#EBF6FF), --bento-ice-highlight (#F0F8FF),
+                         --bento-mint-inset (#FBFEFC), --bento-lilac-soft (#F9F5FF)
+   - 3D Virtual Card   : --grad-card-3d-blue, --shadow-card-3d, --card-3d-top (#479DFF),
+                         --card-3d-bottom (#0069E0), --card-3d-sheen (#80BBFF)
+   - Micro-Accents     : --color-accent-sky (#0099FF), --color-accent-violet (#9552E0),
+                         --color-accent-violet-vivid (#8052FF), --color-accent-emerald (#0E9F6E),
+                         --color-accent-emerald-deep (#065F46), --color-accent-focus (#66B8FF)
+   - Radii             : --radius-outer (32px), --radius-card (24px), --radius-btn (32px),
+                         --radius-compact (16px), --radius-switch (12px), --radius-icon (8px),
+                         --radius-tag (4px), --radius-pill (9999px)
+   - Typography        : --font-display (DM Sans 500 / Aeonik), --font-body (Geist 500/600),
+                         --font-mono (Geist Mono, tabular-nums)
+   - Motion Easing     : --ease-genie, --ease-spring, --ease-out-expo, --ease-out-quart,
+                         --ease-spring-text, --ease-spring-peek
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     1. COLOR PALETTE — Pure Canvas, Whisper Surfaces & Dividers
+     ------------------------------------------------------------------------ */
+  --color-bg: #ffffff;
+  --color-canvas: #ffffff;
+  --color-surface-card: #f9fafb;      /* Whisper neutral card (menu dock, receipt housing) */
+  --color-surface-soft: #fcfcfd;      /* Soft elevated card (accordions, subtle shells) */
+  --color-surface-muted: #f6f7f8;     /* Control track, quiet chips, skeleton bars */
+  --color-surface-hover: #eef0f1;     /* Hover state fill, delicate separator */
+  --color-surface-shell: #f8fbff;     /* App workspace left rail wash */
+
+  --color-border-hairline: #f4f5f6;   /* Floating nav rim & ultra-light dividers */
+  --color-border-subtle: #e8eaec;     /* Standard whisper divider & receipt perforation */
+  --color-border-strong: #ced1d4;     /* Dashed empty-state outline */
+
+  /* ------------------------------------------------------------------------
+     2. COLOR PALETTE — Ink Hierarchy (WCAG AA Audited)
+     ------------------------------------------------------------------------ */
+  --color-ink-primary: #0a0d12;       /* Display headings, prices (19.46:1 on #FFF) */
+  --color-ink-cta: #181d27;           /* Obsidian pill CTA fill (16.88:1 w/ #FFF) */
+  --color-ink-secondary: #535862;     /* Primary body & receipt labels (7.14:1 on #FFF) */
+  --color-ink-muted-aa: #6b7280;      /* AA-compliant secondary metadata (4.83:1 on #FFF) */
+  --color-ink-tertiary: #93979f;      /* Decorative micro-labels & resting nav links only */
+  --color-ink-icon: #a4a7ae;          /* Subtle utility icons */
+  --color-ink-inverse: #ffffff;       /* White ink on obsidian CTA & 3D blue card */
+
+  /* ------------------------------------------------------------------------
+     3. COLOR PALETTE — Genie Studio Pastel Bento Triad & Atmospheric Washes
+     ------------------------------------------------------------------------ */
+  --bento-sky: #cce7ff;               /* Tall Bento / Checkout Stage Idle */
+  --bento-mint: #d3f6e3;              /* Mint Bento / Branch A 100% Free Rebate */
+  --bento-lilac: #f1e6ff;             /* Lilac Bento / Merchant Pool & Branch B Stock */
+  --bento-sky-ice: #ebf6ff;           /* Sky Ice / Branch C Normal Shielded */
+  --bento-ice-highlight: #f0f8ff;     /* Highlight tag, telemetry pill, active menu item */
+  --bento-mint-inset: #fbfefc;        /* Inset card inside Mint Bento */
+  --bento-lilac-soft: #f9f5ff;        /* Inset card inside Lilac Bento / ambient wash */
+
+  /* Spec aliases (1:1 parity with DESIGN_EXTRACTION_GENIESTUDIO.md) */
+  --color-pastel-sky: var(--bento-sky);
+  --color-pastel-sky-soft: var(--bento-sky-ice);
+  --color-pastel-sky-ice: var(--bento-ice-highlight);
+  --color-pastel-lilac: var(--bento-lilac);
+  --color-pastel-lilac-soft: var(--bento-lilac-soft);
+  --color-pastel-mint: var(--bento-mint);
+  --color-pastel-mint-soft: var(--bento-mint-inset);
+  --color-pastel-peach: #ffcfb4;      /* Iced Latte / warm decorative accent */
+  --color-pastel-yellow: #fff2be;     /* Croissant / low-balance nudge halo */
+
+  /* ------------------------------------------------------------------------
+     4. COLOR PALETTE — Glossy 3D Virtual Card & Micro-Accents
+     ------------------------------------------------------------------------ */
+  --card-3d-top: #479dff;             /* 3D Blue Card top gradient stop */
+  --card-3d-bottom: #0069e0;          /* 3D Blue Card deep stop & border */
+  --card-3d-sheen: #80bbff;           /* 3D Blue Card top specular bevel */
+  --card-3d-border: #0069e0;          /* Crisp 1px primary-600 card outline */
+
+  --color-accent-sky: #0099ff;        /* 4-point sparkle blue & active selection border */
+  --color-accent-blue: #0069e0;       /* Genie Primary-600, AA Explorer links (4.78:1 on #F0F8FF) */
+  --color-accent-blue-light: #479dff; /* Light sky highlight */
+  --color-accent-blue-sheen: #80bbff; /* Specular top inset sheen */
+  --color-accent-violet: #9552e0;     /* Violet equity badge / discount text */
+  --color-accent-violet-vivid: #8052ff; /* Vivid violet equity accent & odds segment */
+  --color-accent-violet-aa: #6d28d9;  /* AA-safe small violet text (6.3:1 on #F1E6FF) */
+  --color-accent-emerald: #0e9f6e;    /* Emerald rebate accent */
+  --color-accent-emerald-deep: #065f46; /* AA emerald rebate ink (6.61:1 on #D3F6E3) */
+  --color-accent-emerald-glow: #10b981; /* Celebration glow & sparkle dot */
+  --color-accent-focus: #66b8ff;      /* Keyboard focus-visible outline */
+  --color-accent-orange: #f26110;     /* Coffee warm micro-accent */
+  --color-accent-gold: #bb9915;       /* Croissant & metallic micro-accent */
+
+  /* TapMaybe Semantic VRF Outcome Tokens */
+  --color-outcome-free-bg: var(--bento-mint);
+  --color-outcome-free-ink: var(--color-accent-emerald-deep);
+  --color-outcome-free-accent: var(--color-accent-emerald);
+  --color-outcome-free-glow: var(--color-accent-emerald-glow);
+
+  --color-outcome-stock-bg: var(--bento-lilac);
+  --color-outcome-stock-ink: #5b21b6;
+  --color-outcome-stock-accent: var(--color-accent-violet-vivid);
+
+  --color-outcome-normal-bg: var(--bento-sky-ice);
+  --color-outcome-normal-ink: var(--color-accent-blue);
+
+  --color-outcome-error-bg: #fff2eb;
+  --color-outcome-error-ink: #9a3412;
+
+  /* ------------------------------------------------------------------------
+     5. GRADIENTS — Atmospheric Sky-Ice Washes & Tactile Card Surfaces
+     ------------------------------------------------------------------------ */
+  --grad-canvas-ambient: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fafdff 26%,
+    #e1f1ff 88%,
+    #f5faff 100%
+  );
+  --grad-stage-sky: linear-gradient(
+    180deg,
+    #ffffff -7.86%,
+    #fafdff 26.87%,
+    #e1f1ff 89.43%,
+    #f5faff 109.66%
+  );
+  --grad-hero-ambient: radial-gradient(
+    30.84% 45.06% at 50% 45%,
+    #ebf6ff 0%,
+    #fafdff 65%,
+    #ffffff 100%
+  );
+  --grad-wash-lilac: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f9f5ff 51.92%,
+    #ffffff 100%
+  );
+
+  /* Glossy 3D Blue Virtual Card (from Genie Studio .c-folder__front) */
+  --grad-card-3d-blue: linear-gradient(180deg, #479dff 11.43%, #0069e0 78.2%);
+  --grad-card-3d-obsidian: linear-gradient(145deg, #232a38 0%, #181d27 55%, #0a0d12 100%);
+  /* Branch B Metallic Equity Foil Card (NVDAx / NETx) */
+  --grad-card-stock-foil: linear-gradient(
+    135deg,
+    #181d27 0%,
+    #2a2252 46%,
+    #4c309e 74%,
+    #0069e0 100%
+  );
+  --grad-switch-active: linear-gradient(223deg, #bb80ff 15.4%, #8052ff 99.12%);
+
+  /* Pastel Menu & Mini-Tile Gradients */
+  --grad-tile-peach: linear-gradient(180deg, #fff2eb 0%, #ffd1b8 100%);
+  --grad-tile-mint: linear-gradient(180deg, #d3f6e3 0%, #a8ecc7 100%);
+  --grad-tile-yellow: linear-gradient(180deg, #fff9e0 0%, #ffeca3 100%);
+  --grad-tile-purple: linear-gradient(180deg, #f4ebff 0%, #e4ccff 100%);
+  --grad-tile-blue: linear-gradient(180deg, #e5f6ff 0%, #c2e9ff 100%);
+
+  /* ------------------------------------------------------------------------
+     6. ELEVATION & SHADOWS — Blue-Tinted Airy Depth (Zero Harsh Black Blur)
+     ------------------------------------------------------------------------ */
+  --shadow-nav: 0 1px 1px #f4f5f6, 0 8px 24px -8px rgba(4, 69, 144, 0.06);
+  --shadow-btn-primary: 0 1px 2px 0 rgba(10, 13, 18, 0.8), 0 0 0 1px #0a0d12;
+  --shadow-btn-light: 0 1px 2px 0 rgba(113, 118, 128, 0.12),
+    0 0 0 1px rgba(239, 240, 241, 0.9);
+  --shadow-float-blue: 0 14px 20px 4px rgba(4, 69, 144, 0.08);
+  --shadow-card-3d-bevel: inset 0 4px 2px 0 #80bbff;
+  --shadow-card-3d-elevation: 0 14px 20px 4px rgba(4, 69, 144, 0.12);
+  --shadow-card-3d: inset 0 4px 2px 0 #80bbff,
+    0 14px 20px 4px rgba(4, 69, 144, 0.12);
+  --shadow-card-3d-hover: inset 0 4px 3px 0 #99cbff,
+    0 18px 28px 4px rgba(4, 69, 144, 0.16);
+  --shadow-card-3d-pressed: inset 0 2px 1px 0 #80bbff,
+    0 6px 12px 0 rgba(4, 69, 144, 0.14);
+  --shadow-card-3d-inset: var(--shadow-card-3d);
+  --shadow-card-stock: inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 14px 24px -4px rgba(80, 42, 168, 0.24);
+  --shadow-receipt: 0 14px 24px -6px rgba(4, 69, 144, 0.1),
+    0 0 0 1px #eef0f1;
+  --shadow-menu-selected: 0 6px 16px -6px rgba(0, 105, 224, 0.14);
+  --shadow-free-ring: 0 0 0 4px rgba(16, 185, 129, 0.2),
+    0 14px 20px 4px rgba(4, 69, 144, 0.08);
+  --shadow-switch-thumb: 0 0.833px 1.667px rgba(16, 24, 40, 0.06),
+    0 0.833px 2.5px rgba(16, 24, 40, 0.1);
+
+  /* ------------------------------------------------------------------------
+     7. TYPOGRAPHY — DM Sans (Aeonik Medium twin) + Geist + Geist Mono
+     ------------------------------------------------------------------------ */
+  --font-display: "Aeonik", var(--font-dm-sans), var(--font-geist),
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --text-display-lg: clamp(2rem, 3.33vw, 3rem);       /* 48px -> 32px */
+  --text-display-md: clamp(1.5rem, 2.22vw, 2rem);     /* 32px -> 24px */
+  --text-display-sm: clamp(1.25rem, 1.67vw, 1.5rem);  /* 24px -> 20px */
+  --text-title-sm: 1.25rem;                           /* 20px */
+  --text-lead: 1.125rem;                              /* 18px */
+  --text-body: 1rem;                                  /* 16px */
+  --text-ui: 0.875rem;                                /* 14px */
+  --text-micro: 0.75rem;                              /* 12px */
+  --text-tiny: 0.625rem;                              /* 10px */
+
+  --tracking-display: -0.02em;
+  --tracking-ui: -0.01em;
+  --tracking-pill: 0.03em;
+
+  /* ------------------------------------------------------------------------
+     8. SPACING & RADII — Harmonic 8px Scale + Exact Genie Pill Geometry
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  --radius-outer: 32px;         /* Floating nav, Bento cards, whisper docks, modal */
+  --radius-card: 24px;          /* 3D Virtual Card, nested inset panels, reveal cards */
+  --radius-btn: 32px;           /* Primary obsidian pill buttons */
+  --radius-compact: 16px;       /* Compact nav CTAs, menu items, recent tap rows */
+  --radius-switch: 12px;        /* Toggle tracks, QR quiet frame */
+  --radius-icon: 8px;           /* Brand icon square, token micro-badges */
+  --radius-tag: 4px;            /* Inline highlight pills */
+  --radius-pill: 9999px;        /* Full capsule pills & badges */
+
+  /* Convenience aliases */
+  --radius-nested: var(--radius-card);
+  --radius-btn-primary: var(--radius-btn);
+  --radius-btn-compact: var(--radius-compact);
+
+  /* ------------------------------------------------------------------------
+     9. MOTION & PHYSICS — Tactile Genie Studio Easing & Durations
+     ------------------------------------------------------------------------ */
+  --ease-genie: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-elastic-thumb: cubic-bezier(0.18, 0.89, 0.35, 1.15);
+  --ease-spring-text: linear(
+    0 0%,
+    0.55 7.5%,
+    0.85 12%,
+    0.95 14%,
+    1.03 16.5%,
+    1.09 20%,
+    1.13 22%,
+    1.14 23%,
+    1.15 24.5%,
+    1.15 26%,
+    1.13 28%,
+    1.11 31%,
+    1.05 39%,
+    1.02 43%,
+    0.99 47%,
+    0.98 52%,
+    0.97 59%,
+    1.002 81%,
+    1 100%
+  );
+  --ease-spring-peek: linear(
+    0,
+    0.006 0.9%,
+    0.027 1.9%,
+    0.109 4.1%,
+    0.6 12.9%,
+    0.799 17.3%,
+    0.935 21.8%,
+    0.981 24.2%,
+    1.015 26.8%,
+    1.038 30.3%,
+    1.045 34.4%,
+    1.001 58.7%,
+    1
+  );
+
+  --dur-micro: 180ms;
+  --dur-fast: 300ms;
+  --dur-stage: 450ms;
+  --dur-panel: 500ms;
+  --dur-card: 600ms;
+  --dur-roll: 650ms;
+
+  /* ------------------------------------------------------------------------
+     10. LAYOUT CONSTANTS & STACKING
+     ------------------------------------------------------------------------ */
+  --nav-height: 60px;
+  --nav-top-offset: 16px;
+  --pos-max-width: 1360px;
+  --z-canvas: 0;
+  --z-stage: 1;
+  --z-card: 2;
+  --z-receipt: 3;
+  --z-nav: 20;
+  --z-toast: 40;
+}

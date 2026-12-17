@@ -1,0 +1,653 @@
+/* ==========================================================================
+   TapMaybe Global Stylesheet — Genie Studio Design System + Tailwind v4 Bridge
+   ==========================================================================
+
+   IMPORT ORDER:
+   1. tailwindcss      (Tailwind CSS v4 layers: theme, base, components, utilities)
+   2. ./tokens.css     (Authoritative :root Genie Studio design tokens)
+   3. ./animations.css (Tactile GPU motion choreography + reduced-motion fallbacks)
+
+   REUSABLE COMPONENT CLASSES (defined in @layer components so Tailwind utilities
+   can cleanly override spacing, width, or alignment without specificity fights):
+   - .genie-page-bg          : Full-bleed sky-ice ambient POS canvas (#FFF -> #FAFDFF -> #E1F1FF -> #F5FAFF)
+   - .genie-nav              : Floating pure-white 32px-radius pill navbar (no blur)
+   - .genie-btn-obsidian     : Primary #181D27 obsidian pill CTA (32px radius, crisp #0A0D12 ring)
+   - .genie-btn-obsidian--compact : Compact 16px-radius dark pill (navbar Connect Wallet)
+   - .genie-btn-secondary    : Secondary pure-white pill button (#0A0D12 ink, subtle hairline rim)
+   - .genie-pill-telemetry   : #F0F8FF sky-ice live Devnet/TDX PER telemetry capsule
+   - .genie-bento-sky        : Borderless 32px Pastel Sky Bento (#CCE7FF)
+   - .genie-bento-mint       : Borderless 32px Pastel Mint Bento (#D3F6E3)
+   - .genie-bento-lilac      : Borderless 32px Pastel Lilac Bento (#F1E6FF)
+   - .genie-bento-sky-ice    : Borderless 32px Pastel Sky Ice Bento (#EBF6FF)
+   - .genie-bento-inset      : Nested 24px inset card inside a Bento (2px #FFFFFF border)
+   - .genie-whisper-card     : Borderless 32px whisper card (#F9FAFB)
+   - .genie-whisper-card--soft : Borderless 32px soft whisper card (#FCFCFD)
+   - .genie-card-3d          : Glossy 3D Blue Virtual Card (#479DFF -> #0069E0 + #80BBFF bevel)
+   - .genie-card-stock       : Metallic foil 3D equity reward card (NVDAx / NETx)
+   - .genie-thermal-paper    : Crisp pure-white receipt sheet with serrated zigzag tear edge
+   - .genie-thermal-divider  : 1px dashed #E8EAEC receipt divider
+   - .genie-focus-ring       : Accessible 2px #66B8FF keyboard focus-visible outline
+
+   TAILWIND v4 THEME TOKENS (@theme inline):
+   - Fonts   : font-display, font-sans, font-mono
+   - Colors  : bg-canvas, bg-whisper, bg-whisper-soft, bg-bento-sky, bg-bento-mint,
+               bg-bento-lilac, bg-bento-sky-ice, bg-bento-ice-highlight, bg-bento-mint-inset,
+               bg-bento-lilac-soft, text-ink, text-ink-secondary, text-ink-muted,
+               text-ink-tertiary, text-accent-sky, text-accent-blue, text-accent-violet,
+               text-accent-emerald, text-accent-emerald-deep, border-divider, border-hairline
+   - Radii   : rounded-outer (32px), rounded-card (24px), rounded-btn (32px),
+               rounded-compact (16px), rounded-pill (9999px)
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./animations.css";
+
+/* --------------------------------------------------------------------------
+   TAILWIND v4 @theme INLINE BRIDGE
+   Uses runtime next/font/google CSS variables without circular self-references.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* Typography */
+  --font-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Aeonik", var(--font-dm-sans), var(--font-geist),
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* Core Surfaces & Dividers */
+  --color-canvas: #ffffff;
+  --color-whisper: #f9fafb;
+  --color-whisper-soft: #fcfcfd;
+  --color-surface-track: #f6f7f8;
+  --color-surface-hover: #eef0f1;
+  --color-hairline: #f4f5f6;
+  --color-divider: #e8eaec;
+
+  /* Ink Hierarchy */
+  --color-ink: #0a0d12;
+  --color-ink-cta: #181d27;
+  --color-ink-secondary: #535862;
+  --color-ink-muted: #6b7280;
+  --color-ink-tertiary: #93979f;
+
+  /* Genie Studio Pastel Bento Triad */
+  --color-bento-sky: #cce7ff;
+  --color-bento-mint: #d3f6e3;
+  --color-bento-lilac: #f1e6ff;
+  --color-bento-sky-ice: #ebf6ff;
+  --color-bento-ice-highlight: #f0f8ff;
+  --color-bento-mint-inset: #fbfefc;
+  --color-bento-lilac-soft: #f9f5ff;
+
+  /* Micro-Accents */
+  --color-accent-sky: #0099ff;
+  --color-accent-blue: #0069e0;
+  --color-accent-blue-light: #479dff;
+  --color-accent-violet: #9552e0;
+  --color-accent-violet-vivid: #8052ff;
+  --color-accent-violet-aa: #6d28d9;
+  --color-accent-emerald: #0e9f6e;
+  --color-accent-emerald-deep: #065f46;
+  --color-focus-ring: #66b8ff;
+
+  /* Radii */
+  --radius-outer: 32px;
+  --radius-card: 24px;
+  --radius-btn: 32px;
+  --radius-compact: 16px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-genie-nav: 0 1px 1px #f4f5f6, 0 8px 24px -8px rgba(4, 69, 144, 0.06);
+  --shadow-genie-float: 0 14px 20px 4px rgba(4, 69, 144, 0.08);
+  --shadow-genie-card-3d: inset 0 4px 2px 0 #80bbff,
+    0 14px 20px 4px rgba(4, 69, 144, 0.12);
+  --shadow-genie-receipt: 0 14px 24px -6px rgba(4, 69, 144, 0.1),
+    0 0 0 1px #eef0f1;
+
+  /* Motion */
+  --ease-genie: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   BASE LAYER — Clean Light-Mode Document Defaults
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: var(--tracking-ui);
+    font-feature-settings: "case";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink-primary);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--bento-sky);
+    color: var(--color-ink-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-focus);
+    outline-offset: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COMPONENTS LAYER — Reusable Genie Studio POS Primitives
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Full-bleed soft sky-ice ambient POS canvas (zero grain, zero blur) */
+  .genie-page-bg {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    background-image: var(--grad-canvas-ambient);
+    color: var(--color-ink-primary);
+    overflow-x: clip;
+  }
+
+  /* Floating pure-white pill navigation capsule (Genie .d-nav) */
+  .genie-nav {
+    background-color: var(--color-bg);
+    border-radius: var(--radius-outer);
+    box-shadow: var(--shadow-nav);
+    border: 1px solid var(--color-border-hairline);
+  }
+
+  /* Primary Obsidian Pill CTA (Genie .c-button) */
+  .genie-btn-obsidian {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--radius-btn);
+    background-color: var(--color-ink-cta);
+    color: var(--color-ink-inverse);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: var(--tracking-ui);
+    box-shadow: var(--shadow-btn-primary);
+    cursor: pointer;
+    user-select: none;
+    transition: transform var(--dur-micro) var(--ease-genie),
+      background-color var(--dur-micro) var(--ease-genie),
+      box-shadow var(--dur-micro) var(--ease-genie),
+      opacity var(--dur-micro) var(--ease-genie);
+  }
+
+  @media (any-hover: hover) {
+    .genie-btn-obsidian:not(:disabled):hover {
+      background-color: var(--color-ink-primary);
+      transform: translateY(-1px);
+    }
+  }
+
+  .genie-btn-obsidian:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .genie-btn-obsidian:disabled {
+    opacity: 0.56;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Compact Dark Pill variant (Genie .c-button--semi, e.g. navbar Connect Wallet) */
+  .genie-btn-obsidian--compact {
+    min-height: 36px;
+    padding: 8px 16px;
+    border-radius: var(--radius-compact);
+    font-size: 14px;
+    box-shadow: none;
+  }
+
+  /* Secondary Pure-White Light Button (Genie .c-button--light) */
+  .genie-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-compact);
+    background-color: var(--color-bg);
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-ui);
+    box-shadow: var(--shadow-btn-light);
+    cursor: pointer;
+    user-select: none;
+    transition: transform var(--dur-micro) var(--ease-genie),
+      background-color var(--dur-micro) var(--ease-genie),
+      box-shadow var(--dur-micro) var(--ease-genie);
+  }
+
+  @media (any-hover: hover) {
+    .genie-btn-secondary:not(:disabled):hover {
+      background-color: var(--color-surface-card);
+      transform: translateY(-1px);
+    }
+  }
+
+  .genie-btn-secondary:not(:disabled):active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .genie-btn-secondary:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Live Devnet / Intel TDX PER Telemetry Pill */
+  .genie-pill-telemetry {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bento-ice-highlight);
+    color: var(--color-accent-blue);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-ui);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Exact Genie Studio Pastel Bento Triad — Borderless 32px Surfaces */
+  .genie-bento-sky {
+    background-color: var(--bento-sky);
+    border-radius: var(--radius-outer);
+    transition: background-color var(--dur-stage) var(--ease-genie);
+  }
+
+  .genie-bento-mint {
+    background-color: var(--bento-mint);
+    border-radius: var(--radius-outer);
+    transition: background-color var(--dur-stage) var(--ease-genie);
+  }
+
+  .genie-bento-lilac {
+    background-color: var(--bento-lilac);
+    border-radius: var(--radius-outer);
+    transition: background-color var(--dur-stage) var(--ease-genie);
+  }
+
+  .genie-bento-sky-ice {
+    background-color: var(--bento-sky-ice);
+    border-radius: var(--radius-outer);
+    transition: background-color var(--dur-stage) var(--ease-genie);
+  }
+
+  /* Nested Inset Card inside Pastel Bento (matches Genie .c-enhance__content) */
+  .genie-bento-inset {
+    background-color: var(--bento-lilac-soft);
+    border: 2px solid var(--color-bg);
+    border-radius: var(--radius-card);
+  }
+
+  .genie-bento-inset--mint {
+    background-color: var(--bento-mint-inset);
+    border: 2px solid var(--color-bg);
+    border-radius: var(--radius-card);
+  }
+
+  /* Whisper Off-White Structural Cards (Genie .t-card / .c-accordion) */
+  .genie-whisper-card {
+    background-color: var(--color-surface-card);
+    border-radius: var(--radius-outer);
+  }
+
+  .genie-whisper-card--soft {
+    background-color: var(--color-surface-soft);
+    border-radius: var(--radius-outer);
+  }
+
+  /* Glossy 3D Blue Virtual Card (Genie .c-folder__front tactile signature) */
+  .genie-card-3d {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--card-3d-border);
+    background-color: var(--card-3d-bottom);
+    background-image: radial-gradient(
+        80% 70% at 14% 8%,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0) 62%
+      ),
+      var(--grad-card-3d-blue);
+    box-shadow: var(--shadow-card-3d);
+    color: var(--color-ink-inverse);
+  }
+
+  /* Metallic Equity Reward Card (Branch B — NVDAx / NETx) */
+  .genie-card-stock {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(187, 128, 255, 0.48);
+    background-color: var(--color-ink-cta);
+    background-image: radial-gradient(
+        70% 80% at 88% 12%,
+        rgba(187, 128, 255, 0.28) 0%,
+        rgba(187, 128, 255, 0) 60%
+      ),
+      var(--grad-card-stock-foil);
+    box-shadow: var(--shadow-card-stock);
+    color: var(--color-ink-inverse);
+  }
+
+  /* Crisp Pure-White Sliding Thermal Cashier Receipt with Serrated Zigzag Bottom */
+  .genie-thermal-paper {
+    position: relative;
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-surface-hover);
+    border-left: 1px solid var(--color-surface-hover);
+    border-right: 1px solid var(--color-surface-hover);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    color: var(--color-ink-primary);
+    /* Crisp blue-tinted paper shadow that follows the serrated zigzag bottom edge */
+    filter: drop-shadow(0 12px 18px rgba(4, 69, 144, 0.09))
+      drop-shadow(0 1px 2px rgba(4, 69, 144, 0.05));
+    margin-bottom: 10px;
+  }
+
+  /* Authentic crisp SVG zigzag/serrated thermal tear edge (1px overlap prevents seams) */
+  .genie-thermal-paper::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    bottom: -8px;
+    height: 9px;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-position: left top;
+    background-size: 16px 9px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath d='M0 0 H16 V1 L8 8.2 L0 1 Z' fill='%23ffffff'/%3E%3Cpath d='M0 1 L8 8.2 L16 1' fill='none' stroke='%23eef0f1' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  .genie-thermal-divider {
+    width: 100%;
+    height: 0;
+    border: 0;
+    border-top: 1px dashed var(--color-border-subtle);
+  }
+
+  /* Accessible Genie Focus Ring Helper */
+  .genie-focus-ring:focus-visible {
+    outline: 2px solid var(--color-accent-focus);
+    outline-offset: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SOLANA WALLET ADAPTER — GENIE STUDIO PURE-WHITE LIGHT-MODE OVERRIDES
+   Unlayered with `body` prefix to deterministically beat vendor styles.css
+   (replaces default dark #10141f / purple #512da8 UI cleanly, zero blur).
+   -------------------------------------------------------------------------- */
+body .wallet-adapter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  line-height: 1.2;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-compact);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  transition: background-color var(--dur-micro) var(--ease-genie),
+    transform var(--dur-micro) var(--ease-genie),
+    color var(--dur-micro) var(--ease-genie);
+}
+
+body .wallet-adapter-button-trigger {
+  background-color: var(--color-ink-cta);
+  color: var(--color-ink-inverse);
+}
+
+body .wallet-adapter-button-trigger:not([disabled]):hover {
+  background-color: var(--color-ink-primary);
+}
+
+body .wallet-adapter-button:not([disabled]):focus-visible {
+  outline: 2px solid var(--color-accent-focus);
+  outline-offset: 3px;
+}
+
+body .wallet-adapter-button[disabled] {
+  background-color: var(--color-surface-muted);
+  color: var(--color-ink-tertiary);
+}
+
+body .wallet-adapter-button-start-icon {
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+}
+
+body .wallet-adapter-button-start-icon img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+/* Connected Wallet Dropdown Menu */
+body .wallet-adapter-dropdown-list {
+  top: calc(100% + 8px);
+  padding: 8px;
+  grid-row-gap: 4px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-surface-hover);
+  border-radius: 20px;
+  box-shadow: 0 14px 24px 2px rgba(4, 69, 144, 0.12);
+  font-family: var(--font-body);
+}
+
+body .wallet-adapter-dropdown-list-active {
+  transform: translateY(4px);
+}
+
+body .wallet-adapter-dropdown-list-item {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-ui);
+  justify-content: flex-start;
+  transition: background-color var(--dur-micro) var(--ease-genie),
+    color var(--dur-micro) var(--ease-genie);
+}
+
+body .wallet-adapter-dropdown-list-item:not([disabled]):hover {
+  background-color: var(--bento-ice-highlight);
+  color: var(--color-accent-blue);
+}
+
+/* Wallet Selection Modal Backdrop (Light Scrim — Zero Blur) */
+body .wallet-adapter-modal {
+  background-color: rgba(10, 13, 18, 0.22);
+}
+
+body .wallet-adapter-modal-overlay {
+  background-color: transparent;
+}
+
+/* Wallet Selection Modal Card (Pure White Genie 32px Card) */
+body .wallet-adapter-modal-wrapper {
+  max-width: 420px;
+  border-radius: var(--radius-outer);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-surface-hover);
+  box-shadow: 0 24px 48px -12px rgba(4, 69, 144, 0.16),
+    0 2px 6px rgba(4, 69, 144, 0.05);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+body .wallet-adapter-modal-title {
+  padding: 52px 44px 20px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink-primary);
+}
+
+body .wallet-adapter-modal-button-close {
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  transition: background-color var(--dur-micro) var(--ease-genie);
+}
+
+body .wallet-adapter-modal-button-close:hover {
+  background-color: var(--color-surface-hover);
+}
+
+body .wallet-adapter-modal-button-close:focus-visible {
+  outline: 2px solid var(--color-accent-focus);
+  outline-offset: 2px;
+}
+
+body .wallet-adapter-modal-button-close svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--color-ink-secondary);
+}
+
+body .wallet-adapter-modal-button-close:hover svg {
+  fill: var(--color-ink-primary);
+}
+
+body .wallet-adapter-modal-list {
+  margin: 0 0 16px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body .wallet-adapter-modal-list .wallet-adapter-button {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: var(--radius-compact);
+  background-color: var(--color-surface-card);
+  color: var(--color-ink-primary);
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: flex-start;
+}
+
+body .wallet-adapter-modal-list .wallet-adapter-button:not([disabled]):hover {
+  background-color: var(--bento-ice-highlight);
+  color: var(--color-accent-blue);
+}
+
+body .wallet-adapter-modal-list .wallet-adapter-button span {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bento-mint);
+  color: var(--color-accent-emerald-deep);
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 1;
+}
+
+body .wallet-adapter-modal-list-more {
+  padding: 8px 24px 20px;
+  color: var(--color-ink-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color var(--dur-micro) var(--ease-genie);
+}
+
+body .wallet-adapter-modal-list-more:hover {
+  color: var(--color-ink-primary);
+}
+
+body .wallet-adapter-modal-list-more svg {
+  fill: currentColor;
+}
+
+body .wallet-adapter-modal-middle {
+  padding: 8px 24px 28px;
+  color: var(--color-ink-secondary);
+}
+
+body .wallet-adapter-modal-middle-button {
+  margin-top: 24px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: var(--radius-btn);
+  background-color: var(--color-ink-cta);
+  color: var(--color-ink-inverse);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: var(--shadow-btn-primary);
+  transition: background-color var(--dur-micro) var(--ease-genie);
+}
+
+body .wallet-adapter-modal-middle-button:hover {
+  background-color: var(--color-ink-primary);
+}

@@ -1,0 +1,970 @@
+/* ==========================================================================
+   TapMaybe Motion Choreography — Tactile Genie Studio Physics (60fps GPU)
+   ==========================================================================
+
+   STRICT PERFORMANCE & ACCESSIBILITY RULES:
+   - GPU-composited properties only: transform, opacity, clip-path, stroke-dashoffset
+   - ZERO backdrop-filter / blur animations
+   - Pointer hovers guarded with @media (any-hover: hover)
+   - Full @media (prefers-reduced-motion: reduce) fallbacks at bottom of file
+
+   KEY CLASSES FOR FE-ENG:
+   1. 3D Virtual Card Tap Bounce:
+      - .card-3d-shell        : 3D perspective container + hover lift + specular sweep + active press
+      - .card-3d-tapping      : Impulse NFC tap compression & spring rebound
+      - .card-3d-ripple       : Optional contactless white ring pulse behind card
+
+   2. Sub-Second Rolling Price Odometer:
+      - .odometer-viewport    : Clipped vertical reel window (tabular-nums)
+      - .odometer-rolling     : Rapid vertical slot-roll animation while VRF resolves
+      - .odometer-drop-free   : Smooth $5.00 -> $0.00 strike & emerald drop collapse
+      - .odometer-old-price   : Original struck price inside .odometer-drop-free
+      - .odometer-new-price   : Settled $0.00 emerald pop-in price
+
+   3. Branch A — 100% Free Mint Glow:
+      - .stage-free-glow      : Soft radial emerald celebration pulse on reveal card
+      - .sparkle-burst        : Positioning host for radial confetti/sparkle dots
+      - .sparkle-dot          : Individual dot (.sparkle-dot--sky | --mint | --violet)
+
+   4. Branch B — 3D Metallic Flipping Equity Card (NVDAx / NETx):
+      - .equity-flip-scene    : 3D perspective stage (perspective: 1100px)
+      - .equity-flip-card     : Smooth rotateY(180deg -> 0deg) metallic foil flip + sheen sweep
+      - .equity-flip-face     : Optional front/back backface-hidden face helper
+
+   5. Branch C — Apple Pay Clean Shielded Checkmark:
+      - .shield-check-circle  : Soft sky circle spring pop + subtle halo
+      - .shield-check-path    : SVG checkmark stroke-dashoffset draw
+      - .shield-pool-pulse    : "+$0.20 -> Pool" float-up & highlight pulse
+
+   6. Sliding Thermal Cashier Receipt:
+      - .thermal-printer-slot     : Recessed virtual paper feed mouth
+      - .thermal-receipt-viewport : Clipped paper chute directly under slot
+      - .thermal-receipt-enter    : Crisp downward paper slide-out from printer slot
+
+   7. Micro-Interactions:
+      - .genie-btn-roll-text  : Signature Genie spring vertical text roll on hover
+      - .genie-link-underline : Signature Genie scaleX underline reveal
+      - .genie-sparkle-spin   : 4-point sparkle VRF processing spin
+      - .genie-status-pulse   : Live Intel TDX PER telemetry dot pulse
+      - .genie-delta-float    : Floating +$0.20 / +$25.00 balance delta indicator
+      - .genie-chip-flash     : Portfolio holding increment highlight flash
+      - .genie-topup-nudge    : Soft golden breathing ring when balance < item price
+      - .stage-reveal-pop     : Elastic Genie peek entrance for reveal cards
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   KEYFRAMES
+   -------------------------------------------------------------------------- */
+
+/* 1. 3D Virtual Card Tap Compression & Rebound */
+@keyframes tapmaybe-card-tap {
+  0% {
+    transform: perspective(1000px) scale(1) rotateX(0deg) translateY(0);
+  }
+  26% {
+    transform: perspective(1000px) scale(0.968) rotateX(6deg) translateY(4px);
+  }
+  62% {
+    transform: perspective(1000px) scale(1.014) rotateX(-2.5deg) translateY(-2px);
+  }
+  100% {
+    transform: perspective(1000px) scale(1) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes tapmaybe-card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  80% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tapmaybe-nfc-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+/* 2. Sub-Second Rolling Price Odometer */
+@keyframes tapmaybe-odometer-roll {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-75%);
+  }
+}
+
+@keyframes tapmaybe-odometer-tick {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  22% {
+    transform: translateY(-38%);
+    opacity: 0.55;
+  }
+  48% {
+    transform: translateY(34%);
+    opacity: 0.55;
+  }
+  74% {
+    transform: translateY(-18%);
+    opacity: 0.8;
+  }
+}
+
+@keyframes tapmaybe-strike-across {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tapmaybe-drop-free-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.84);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3. Branch A — 100% Free Mint Glow & Sparkle Dots */
+@keyframes tapmaybe-free-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.36),
+      0 14px 20px 4px rgba(4, 69, 144, 0.08);
+  }
+  55% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.14),
+      0 16px 26px 4px rgba(14, 159, 110, 0.14);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2),
+      0 14px 20px 4px rgba(4, 69, 144, 0.08);
+  }
+}
+
+@keyframes tapmaybe-sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--sparkle-dx, 0px) * 0.45),
+        calc(var(--sparkle-dy, -28px) * 0.45),
+        0
+      )
+      scale(1.1) rotate(35deg);
+  }
+  78% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        var(--sparkle-dx, 0px),
+        var(--sparkle-dy, -44px),
+        0
+      )
+      scale(0.45) rotate(120deg);
+  }
+}
+
+/* 4. Branch B — 3D Metallic Flipping Equity Card */
+@keyframes tapmaybe-equity-flip {
+  0% {
+    opacity: 0;
+    transform: rotateY(-180deg) scale(0.86);
+  }
+  42% {
+    opacity: 1;
+  }
+  74% {
+    transform: rotateY(10deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes tapmaybe-foil-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-24deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+/* 5. Branch C — Apple Pay Clean Shielded Checkmark */
+@keyframes tapmaybe-shield-circle-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.62);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tapmaybe-shield-check-draw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tapmaybe-pool-pulse {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 6. Sliding Thermal Cashier Receipt */
+@keyframes tapmaybe-receipt-slide {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-104%);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+/* 7. Micro-Interactions */
+@keyframes tapmaybe-reveal-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tapmaybe-sparkle-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes tapmaybe-status-halo {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes tapmaybe-delta-float {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+}
+
+@keyframes tapmaybe-chip-flash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(149, 82, 224, 0.55);
+  }
+  65% {
+    box-shadow: 0 0 0 7px rgba(149, 82, 224, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(149, 82, 224, 0);
+  }
+}
+
+@keyframes tapmaybe-topup-nudge {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 242, 190, 0.9),
+      0 2px 8px rgba(0, 42, 102, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 242, 190, 0.35),
+      0 4px 14px rgba(0, 42, 102, 0.22);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. 3D VIRTUAL CARD TAP BOUNCE & SPECULAR SWEEP
+   -------------------------------------------------------------------------- */
+.card-3d-shell {
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform 360ms var(--ease-genie),
+    box-shadow 360ms var(--ease-genie);
+  cursor: pointer;
+}
+
+/* Specular diagonal metallic sweep layer */
+.card-3d-shell::after {
+  content: "";
+  position: absolute;
+  inset: -12% -24%;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) 28%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(128, 187, 255, 0.16) 54%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  opacity: 0;
+}
+
+@media (any-hover: hover) {
+  .card-3d-shell:hover {
+    transform: perspective(1000px) translateY(-3px)
+      rotateX(var(--card-tilt-x, 2deg)) rotateY(var(--card-tilt-y, -2deg));
+    box-shadow: var(--shadow-card-3d-hover);
+  }
+
+  .card-3d-shell:hover::after {
+    animation: tapmaybe-card-sheen 880ms var(--ease-genie) 1 forwards;
+  }
+}
+
+/* Crisp physical tap compression */
+.card-3d-shell:active {
+  transform: perspective(1000px) scale(0.97) rotateX(6deg) translateY(3px);
+  box-shadow: var(--shadow-card-3d-pressed);
+  transition-duration: 110ms;
+}
+
+.card-3d-tapping {
+  animation: tapmaybe-card-tap 440ms var(--ease-genie) 1 both;
+}
+
+.card-3d-tapping::after {
+  animation: tapmaybe-card-sheen 640ms var(--ease-genie) 1 forwards;
+}
+
+/* Optional contactless white NFC ripple behind card */
+.card-3d-ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: calc(var(--radius-card) + 6px);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  animation: tapmaybe-nfc-ripple 620ms var(--ease-out-quart) 1 forwards;
+}
+
+/* --------------------------------------------------------------------------
+   2. SUB-SECOND ROLLING PRICE ODOMETER
+   -------------------------------------------------------------------------- */
+.odometer-viewport {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 18%,
+    #000000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000000 18%,
+    #000000 82%,
+    transparent 100%
+  );
+}
+
+/* Works both on a multi-item vertical track OR a single live-updating numeric node */
+.odometer-rolling {
+  font-variant-numeric: tabular-nums;
+  will-change: transform, opacity;
+  animation: tapmaybe-odometer-tick 280ms var(--ease-genie) infinite;
+}
+
+.odometer-rolling-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: tapmaybe-odometer-roll 420ms linear infinite;
+}
+
+/* Smooth $5.00 -> $0.00 collapse choreography */
+.odometer-drop-free {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  animation: tapmaybe-reveal-pop 380ms var(--ease-genie) both;
+}
+
+.odometer-old-price {
+  position: relative;
+  display: inline-block;
+  color: var(--color-ink-muted-aa);
+  opacity: 0.68;
+  transition: opacity 280ms var(--ease-genie);
+}
+
+.odometer-old-price::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 52%;
+  height: 2.5px;
+  border-radius: 9999px;
+  background-color: var(--color-accent-emerald);
+  transform-origin: left center;
+  animation: tapmaybe-strike-across 260ms var(--ease-genie) 60ms both;
+}
+
+.odometer-new-price {
+  display: inline-block;
+  color: var(--color-outcome-free-ink);
+  animation: tapmaybe-drop-free-pop 440ms var(--ease-spring) 100ms both;
+}
+
+/* --------------------------------------------------------------------------
+   3. BRANCH A — 100% FREE MINT GLOW & SPARKLE CONFETTI DOTS
+   -------------------------------------------------------------------------- */
+.stage-free-glow {
+  position: relative;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-free-ring);
+  animation: tapmaybe-free-glow 900ms var(--ease-genie) 1 both,
+    tapmaybe-reveal-pop 420ms var(--ease-spring) 1 both;
+}
+
+.sparkle-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sparkle-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-accent-sky);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: tapmaybe-sparkle-burst 760ms var(--ease-genie)
+    var(--sparkle-delay, 40ms) 1 forwards;
+}
+
+/* Built-in balanced radial vectors for 8 sparkle dots (no JS math needed) */
+.sparkle-dot:nth-child(1) {
+  --sparkle-dx: -116px;
+  --sparkle-dy: -54px;
+  --sparkle-delay: 20ms;
+  background-color: #0099ff;
+}
+.sparkle-dot:nth-child(2) {
+  --sparkle-dx: -78px;
+  --sparkle-dy: -74px;
+  --sparkle-delay: 70ms;
+  background-color: #10b981;
+  width: 8px;
+  height: 8px;
+}
+.sparkle-dot:nth-child(3) {
+  --sparkle-dx: 18px;
+  --sparkle-dy: -82px;
+  --sparkle-delay: 40ms;
+  background-color: #9552e0;
+}
+.sparkle-dot:nth-child(4) {
+  --sparkle-dx: 92px;
+  --sparkle-dy: -64px;
+  --sparkle-delay: 90ms;
+  background-color: #10b981;
+}
+.sparkle-dot:nth-child(5) {
+  --sparkle-dx: 124px;
+  --sparkle-dy: -16px;
+  --sparkle-delay: 50ms;
+  background-color: #0099ff;
+  width: 6px;
+  height: 6px;
+}
+.sparkle-dot:nth-child(6) {
+  --sparkle-dx: -124px;
+  --sparkle-dy: 12px;
+  --sparkle-delay: 110ms;
+  background-color: #9552e0;
+  width: 6px;
+  height: 6px;
+}
+.sparkle-dot:nth-child(7) {
+  --sparkle-dx: 84px;
+  --sparkle-dy: 48px;
+  --sparkle-delay: 80ms;
+  background-color: #9552e0;
+}
+.sparkle-dot:nth-child(8) {
+  --sparkle-dx: -88px;
+  --sparkle-dy: 46px;
+  --sparkle-delay: 60ms;
+  background-color: #10b981;
+}
+
+/* Explicit color modifiers placed after :nth-child defaults so manual overrides win */
+.sparkle-dot.sparkle-dot--sky {
+  background-color: #0099ff;
+}
+
+.sparkle-dot.sparkle-dot--mint {
+  background-color: #10b981;
+}
+
+.sparkle-dot.sparkle-dot--violet {
+  background-color: #9552e0;
+}
+
+/* --------------------------------------------------------------------------
+   4. BRANCH B — 3D METALLIC FLIPPING EQUITY CARD (NVDAx / NETx)
+   -------------------------------------------------------------------------- */
+.equity-flip-scene {
+  perspective: 1100px;
+  width: 100%;
+}
+
+.equity-flip-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: tapmaybe-equity-flip 580ms var(--ease-genie) 1 both;
+  transition: transform 320ms var(--ease-genie);
+}
+
+/* Metallic foil specular sweep timed right as the 3D flip settles */
+.equity-flip-card::after {
+  content: "";
+  position: absolute;
+  inset: -10% -30%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(187, 128, 255, 0.24) 55%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  animation: tapmaybe-foil-sweep 820ms var(--ease-genie) 260ms 1 forwards;
+}
+
+.equity-flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.equity-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+@media (any-hover: hover) {
+  .equity-flip-card:hover {
+    transform: rotateY(4deg) rotateX(2deg) translateY(-2px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. BRANCH C — APPLE PAY CLEAN SHIELDED CHECKMARK
+   -------------------------------------------------------------------------- */
+.shield-check-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bento-sky-ice);
+  box-shadow: 0 0 0 4px rgba(0, 153, 255, 0.12);
+  color: var(--color-accent-blue);
+  animation: tapmaybe-shield-circle-pop 380ms var(--ease-spring) 1 both;
+}
+
+.shield-check-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: tapmaybe-shield-check-draw 340ms var(--ease-genie) 120ms 1
+    forwards;
+}
+
+.shield-pool-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: tapmaybe-pool-pulse 440ms var(--ease-spring) 180ms 1 both;
+}
+
+/* --------------------------------------------------------------------------
+   6. SLIDING THERMAL CASHIER RECEIPT
+   -------------------------------------------------------------------------- */
+.thermal-printer-slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-subtle);
+  box-shadow: inset 0 2px 4px rgba(10, 13, 18, 0.16);
+}
+
+.thermal-receipt-viewport {
+  position: relative;
+  overflow: hidden;
+  margin-top: -4px;
+  padding: 4px 6px 20px;
+}
+
+.thermal-receipt-enter {
+  will-change: transform, opacity;
+  animation: tapmaybe-receipt-slide 520ms var(--ease-genie) 1 both;
+}
+
+/* --------------------------------------------------------------------------
+   7. GENIE STUDIO SIGNATURE MICRO-INTERACTIONS
+   -------------------------------------------------------------------------- */
+.stage-reveal-pop {
+  animation: tapmaybe-reveal-pop 400ms var(--ease-spring-peek) 1 both;
+}
+
+.genie-sparkle-spin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  animation: tapmaybe-sparkle-spin 1.6s ease-in-out infinite;
+}
+
+/* Live PER telemetry pulse dot */
+.genie-status-pulse {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-sky);
+  flex-shrink: 0;
+}
+
+.genie-status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-sky);
+  animation: tapmaybe-status-halo 2.2s var(--ease-genie) infinite;
+}
+
+/* Signature Genie Obsidian Pill vertical spring text roll */
+.genie-btn-roll-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.genie-btn-roll-text {
+  display: inline-block;
+  text-shadow: 0 3em 0 currentColor;
+  transform: translateY(0);
+  transition: transform var(--dur-roll) var(--ease-spring-text);
+}
+
+@media (any-hover: hover) {
+  .genie-btn-obsidian:not(:disabled):hover .genie-btn-roll-text,
+  .genie-btn-obsidian:not(:disabled):focus-visible .genie-btn-roll-text,
+  .genie-btn-secondary:not(:disabled):hover .genie-btn-roll-text,
+  .genie-btn-secondary:not(:disabled):focus-visible .genie-btn-roll-text {
+    transform: translateY(-3em);
+  }
+}
+
+/* Signature Genie Explorer / Nav Link scaleX underline reveal */
+.genie-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.genie-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+@media (any-hover: hover) {
+  .genie-link-underline:hover::after,
+  .genie-link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Floating balance/pool delta & chip highlight */
+.genie-delta-float {
+  animation: tapmaybe-delta-float 1.45s var(--ease-genie) 1 forwards;
+}
+
+.genie-chip-flash {
+  animation: tapmaybe-chip-flash 750ms var(--ease-genie) 1;
+}
+
+.genie-topup-nudge {
+  animation: tapmaybe-topup-nudge 1.8s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   7B. MODERN PRIZE REEL GACHA (60fps GPU-Composited, Zero Backdrop-Blur)
+   -------------------------------------------------------------------------- */
+@keyframes tapmaybe-gacha-lock-pop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes tapmaybe-gacha-reticle-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.gacha-reel-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 13%,
+    #000000 87%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 13%,
+    #000000 87%,
+    transparent 100%
+  );
+}
+
+.gacha-reel-track {
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.gacha-tile {
+  flex-shrink: 0;
+  transition:
+    transform 260ms var(--ease-spring),
+    opacity 220ms var(--ease-genie),
+    box-shadow 260ms var(--ease-genie),
+    border-color 220ms var(--ease-genie);
+}
+
+.gacha-tile--dimmed {
+  opacity: 0.42;
+  transform: scale(0.95);
+}
+
+.gacha-tile--locked {
+  animation: tapmaybe-gacha-lock-pop 340ms var(--ease-spring) forwards;
+  z-index: 4;
+}
+
+.gacha-reticle-frame {
+  pointer-events: none;
+  animation: tapmaybe-gacha-reticle-glow 1.2s ease-in-out infinite;
+}
+
+.gacha-needle {
+  transition: transform 85ms var(--ease-genie);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   8. MANDATORY REDUCED-MOTION ACCESSIBILITY FALLBACK
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-3d-shell,
+  .card-3d-shell:hover,
+  .card-3d-shell:active,
+  .card-3d-tapping,
+  .equity-flip-card,
+  .equity-flip-card:hover,
+  .thermal-receipt-enter,
+  .odometer-rolling,
+  .odometer-rolling-track,
+  .odometer-drop-free,
+  .odometer-new-price,
+  .shield-check-circle,
+  .shield-pool-pulse,
+  .stage-reveal-pop,
+  .genie-sparkle-spin,
+  .gacha-tile--locked,
+  .gacha-reticle-frame {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .card-3d-shell:active {
+    opacity: 0.94 !important;
+  }
+
+  .card-3d-shell::after,
+  .equity-flip-card::after,
+  .card-3d-ripple,
+  .sparkle-dot,
+  .genie-status-pulse::after {
+    display: none !important;
+  }
+
+  .odometer-old-price::after {
+    transform: scaleX(1) !important;
+  }
+
+  .shield-check-path {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  .genie-btn-roll-text {
+    text-shadow: none !important;
+    transform: none !important;
+  }
+}
