@@ -1,0 +1,23 @@
+[toolchain]
+anchor_version = "1.0.1"
+package_manager = "pnpm"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+tapmaybe = "HgVKBsXiVjnfpFVcGrsEtq2diaGweK8ptg6vVTLzPYKd"
+
+[programs.devnet]
+tapmaybe = "HgVKBsXiVjnfpFVcGrsEtq2diaGweK8ptg6vVTLzPYKd"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "pnpm exec tsx tests/anchor/tapmaybe.test.ts"
