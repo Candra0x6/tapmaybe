@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "linksHome": {
+      "linksHomeLoaded": true,
+      "hasStarterLinks": true,
+      "overflowPx": 0,
+      "blurCount": 0,
+      "hasMerchantPortal": false,
+      "hasPii": false
+    },
+    "createAndShare": {
+      "shareModalOpened": true
+    },
+    "hostedFixedCheckout": {
+      "qtyTotalUpdated": true,
+      "payClicked": true,
+      "settledOk": true,
+      "afterMsgVisible": true,
+      "overflowPx": 0,
+      "blurCount": 0,
+      "hasMerchantPortal": false,
+      "hasPii": false
+    },
+    "ordersRecordedLinkNote": {
+      "orderShowsNote": true
+    },
+    "tipJarMobile": {
+      "tipLoaded": true,
+      "overflowPx": 0,
+      "blurCount": 0,
+      "hasMerchantPortal": false,
+      "hasPii": false
+    },
+    "pausedState": {
+      "pausedPageLoaded": true
+    }
+  },
+  "screenshots": [
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v5-merchant-links-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v5-merchant-builder-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v5-share-modal-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v5-checkout-fixed-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v5-checkout-tip-mobile-390.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

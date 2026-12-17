@@ -1,0 +1,91 @@
+{
+  "startedAt": "2026-12-16T19:20:57.530Z",
+  "checks": {
+    "merchantHome": {
+      "merchantLoaded": true,
+      "homeHasPayLinkTab": true,
+      "homeHasCustomerPayAppSwitch": false,
+      "url": "http://127.0.0.1:3000/",
+      "overflowPx": 0,
+      "blurCount": 0,
+      "hasMerchantPortalBtn": false,
+      "hasPii": false,
+      "title": "TapMaybe — Merchant Dashboard & Instant Reward Pay Links"
+    },
+    "payPagePublishMatcha": {
+      "publishedOk": true,
+      "url": "http://127.0.0.1:3000/",
+      "overflowPx": -15,
+      "blurCount": 0,
+      "hasMerchantPortalBtn": false,
+      "hasPii": false,
+      "title": "TapMaybe — Merchant Dashboard & Instant Reward Pay Links"
+    },
+    "storefrontMatchaE2E": {
+      "storefrontLoaded": true,
+      "url": "http://127.0.0.1:3000/s/tapmaybe-cafe",
+      "overflowPx": -15,
+      "blurCount": 0,
+      "hasMerchantPortalBtn": false,
+      "hasPii": false,
+      "title": "TapMaybe Cafe — TapMaybe Checkout",
+      "matchaCardIsEmerald": true,
+      "payClicked": true,
+      "reelVisible": true,
+      "settledOk": true,
+      "walletLoaded": true
+    },
+    "mobileOrderCheckout": {
+      "createdOrderId": "ord_9b334201",
+      "orderPageLoaded": true,
+      "visitStoreHref": "/s/tapmaybe-cafe",
+      "url": "http://127.0.0.1:3000/pay/ord_9b334201",
+      "overflowPx": 0,
+      "blurCount": 0,
+      "hasMerchantPortalBtn": false,
+      "hasPii": false,
+      "title": "Pay Bill — TapMaybe Cafe"
+    },
+    "slugFallback": {
+      "fallbackLoaded": true,
+      "fallbackHref": "/s/tapmaybe-cafe"
+    },
+    "oceanAndMobile": {
+      "oceanDesktopAudit": {
+        "url": "http://127.0.0.1:3000/s/tapmaybe-cafe",
+        "overflowPx": -15,
+        "blurCount": 0,
+        "hasMerchantPortalBtn": false,
+        "hasPii": false,
+        "title": "TapMaybe Cafe — TapMaybe Checkout"
+      },
+      "oceanMobileAudit": {
+        "url": "http://127.0.0.1:3000/s/tapmaybe-cafe",
+        "overflowPx": 0,
+        "blurCount": 0,
+        "hasMerchantPortalBtn": false,
+        "hasPii": false,
+        "title": "TapMaybe Cafe — TapMaybe Checkout"
+      },
+      "merchantMobileAudit": {
+        "url": "http://127.0.0.1:3000/",
+        "overflowPx": 0,
+        "blurCount": 0,
+        "hasMerchantPortalBtn": false,
+        "hasPii": false,
+        "title": "TapMaybe — Merchant Dashboard & Instant Reward Pay Links"
+      }
+    }
+  },
+  "screenshots": [
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v4-merchant-paypage-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v4-storefront-matcha-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v4-pay-order-mobile-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v4-storefront-ocean-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v4-storefront-mobile-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v4-merchant-mobile-390.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "finishedAt": "2026-12-16T19:21:23.861Z"
+}

@@ -1,0 +1,416 @@
+{
+  "baseUrl": "http://127.0.0.1:3098",
+  "startedAtIso": "2026-12-16T15:15:31.908Z",
+  "viewports": {
+    "1440x900": {
+      "innerWidth": 1309,
+      "innerHeight": 818,
+      "scrollWidth": 1309,
+      "scrollHeight": 818,
+      "overflowX": false,
+      "fitsOneViewportHeight": true,
+      "blurEls": 0,
+      "navRect": {
+        "x": 23.99147605895996,
+        "y": 15.994318008422852,
+        "width": 1261.10791015625,
+        "height": 63.99147415161133,
+        "top": 15.994318008422852,
+        "right": 1285.09938621521,
+        "bottom": 79.98579216003418,
+        "left": 23.99147605895996
+      },
+      "cardRect": {
+        "x": 428.53692626953125,
+        "y": 305.8380432128906,
+        "width": 420,
+        "height": 221.98863220214844,
+        "top": 305.8380432128906,
+        "right": 848.5369262695312,
+        "bottom": 527.8266754150391,
+        "left": 428.53692626953125
+      },
+      "tapBtnRect": {
+        "x": 428.53692626953125,
+        "y": 671.9318237304688,
+        "width": 420,
+        "height": 51.9886360168457,
+        "top": 671.9318237304688,
+        "right": 848.5369262695312,
+        "bottom": 723.9204597473145,
+        "left": 428.53692626953125
+      },
+      "tapBtnText": "Tap Virtual Card — Pay $5.00",
+      "poolText": "Merchant Reward Pool 4% Promo $471.56 tUSDC 4% of every sale feeds the pool 27 draws 35% Free 100% 35% NVDAx / NETx 30% Shielded 100% on-chain via MagicBlock Free Ephemeral VRF",
+      "radios": [
+        {
+          "text": "$5.00Iced LattePopular · DefaultHouse espresso & cold oat milk$5.00Selected",
+          "checked": "true",
+          "rect": {
+            "x": 43.99147415161133,
+            "y": 171.69033813476562,
+            "width": 283.991455078125,
+            "height": 86.70454406738281,
+            "top": 171.69033813476562,
+            "right": 327.9829292297363,
+            "bottom": 258.39488220214844,
+            "left": 43.99147415161133
+          }
+        },
+        {
+          "text": "$6.00Matcha LatteCeremonial Uji green tea$6.00",
+          "checked": "false",
+          "rect": {
+            "x": 43.99147415161133,
+            "y": 268.3948669433594,
+            "width": 283.991455078125,
+            "height": 67.62783813476562,
+            "top": 268.3948669433594,
+            "right": 327.9829292297363,
+            "bottom": 336.022705078125,
+            "left": 43.99147415161133
+          }
+        },
+        {
+          "text": "$4.00Butter CroissantFlaky French butter pastry$4.00",
+          "checked": "false",
+          "rect": {
+            "x": 43.99147415161133,
+            "y": 346.022705078125,
+            "width": 283.991455078125,
+            "height": 67.62783813476562,
+            "top": 346.022705078125,
+            "right": 327.9829292297363,
+            "bottom": 413.6505432128906,
+            "left": 43.99147415161133
+          }
+        }
+      ],
+      "hasNetflixText": false,
+      "hasShieldedReady": true
+    },
+    "1280x800": {
+      "innerWidth": 1164,
+      "innerHeight": 727,
+      "scrollWidth": 1150,
+      "scrollHeight": 760,
+      "overflowX": false,
+      "fitsOneViewportHeight": false,
+      "blurEls": 0,
+      "navRect": {
+        "x": 23.99147605895996,
+        "y": 15.994318008422852,
+        "width": 1102.0169677734375,
+        "height": 63.99147415161133,
+        "top": 15.994318008422852,
+        "right": 1126.0084438323975,
+        "bottom": 79.98579216003418,
+        "left": 23.99147605895996
+      },
+      "cardRect": {
+        "x": 381.9886169433594,
+        "y": 276.8323669433594,
+        "width": 356.022705078125,
+        "height": 221.98863220214844,
+        "top": 276.8323669433594,
+        "right": 738.0113220214844,
+        "bottom": 498.8209991455078,
+        "left": 381.9886169433594
+      },
+      "tapBtnRect": {
+        "x": 381.9886169433594,
+        "y": 613.9346313476562,
+        "width": 356.022705078125,
+        "height": 51.9886360168457,
+        "top": 613.9346313476562,
+        "right": 738.0113220214844,
+        "bottom": 665.923267364502,
+        "left": 381.9886169433594
+      },
+      "tapBtnText": "Tap Virtual Card — Pay $5.00",
+      "poolText": "Merchant Reward Pool 4% Promo $471.56 tUSDC 4% of every sale feeds the pool 27 draws 35% Free 100% 35% NVDAx / NETx 30% Shielded 100% on-chain via MagicBlock Free Ephemeral VRF",
+      "radios": [
+        {
+          "text": "$5.00Iced LattePopular · DefaultHouse espresso & cold oat milk$5.00Selected",
+          "checked": "true",
+          "rect": {
+            "x": 43.99147415161133,
+            "y": 171.69033813476562,
+            "width": 270,
+            "height": 86.70454406738281,
+            "top": 171.69033813476562,
+            "right": 313.9914741516113,
+            "bottom": 258.39488220214844,
+            "left": 43.99147415161133
+          }
+        },
+        {
+          "text": "$6.00Matcha LatteCeremonial Uji green tea$6.00",
+          "checked": "false",
+          "rect": {
+            "x": 43.99147415161133,
+            "y": 268.3948669433594,
+            "width": 270,
+            "height": 67.62783813476562,
+            "top": 268.3948669433594,
+            "right": 313.9914741516113,
+            "bottom": 336.022705078125,
+            "left": 43.99147415161133
+          }
+        },
+        {
+          "text": "$4.00Butter CroissantFlaky French butter pastry$4.00",
+          "checked": "false",
+          "rect": {
+            "x": 43.99147415161133,
+            "y": 346.022705078125,
+            "width": 270,
+            "height": 67.62783813476562,
+            "top": 346.022705078125,
+            "right": 313.9914741516113,
+            "bottom": 413.6505432128906,
+            "left": 43.99147415161133
+          }
+        }
+      ],
+      "hasNetflixText": false,
+      "hasShieldedReady": true
+    },
+    "390x844": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1466,
+      "overflowX": false,
+      "fitsOneViewportHeight": false,
+      "blurEls": 0,
+      "navRect": {
+        "x": 12,
+        "y": 12,
+        "width": 366,
+        "height": 60,
+        "top": 12,
+        "right": 378,
+        "bottom": 72,
+        "left": 12
+      },
+      "cardRect": {
+        "x": 28,
+        "y": 402.03125,
+        "width": 334,
+        "height": 208,
+        "top": 402.03125,
+        "right": 362,
+        "bottom": 610.03125,
+        "left": 28
+      },
+      "tapBtnRect": {
+        "x": 28,
+        "y": 673.78125,
+        "width": 334,
+        "height": 52,
+        "top": 673.78125,
+        "right": 362,
+        "bottom": 725.78125,
+        "left": 28
+      },
+      "tapBtnText": "Tap Virtual Card — Pay $5.00",
+      "poolText": "Merchant Reward Pool4% Promo$471.56tUSDC4% of every sale feeds the pool27 draws35% Free 100%35% NVDAx / NETx30% Shielded100% on-chain via MagicBlock Free Ephemeral VRF",
+      "radios": [
+        {
+          "text": "$5.00Iced LattePopular · DefaultHouse espresso & cold oat milk$5.00Selected",
+          "checked": "true",
+          "rect": {
+            "x": 28,
+            "y": 155.75,
+            "width": 106,
+            "height": 100.78125,
+            "top": 155.75,
+            "right": 134,
+            "bottom": 256.53125,
+            "left": 28
+          }
+        },
+        {
+          "text": "$6.00Matcha LatteCeremonial Uji green tea$6.00",
+          "checked": "false",
+          "rect": {
+            "x": 142,
+            "y": 155.75,
+            "width": 106,
+            "height": 100.78125,
+            "top": 155.75,
+            "right": 248,
+            "bottom": 256.53125,
+            "left": 142
+          }
+        },
+        {
+          "text": "$4.00Butter CroissantFlaky French butter pastry$4.00",
+          "checked": "false",
+          "rect": {
+            "x": 256,
+            "y": 155.75,
+            "width": 106,
+            "height": 100.78125,
+            "top": 155.75,
+            "right": 362,
+            "bottom": 256.53125,
+            "left": 256
+          }
+        }
+      ],
+      "hasNetflixText": false,
+      "hasShieldedReady": true
+    }
+  },
+  "fontsLoaded": [
+    "DM Sans",
+    "Geist",
+    "Geist Mono"
+  ],
+  "initialState": {
+    "cardText": "Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $25.00 tUSDC NVDAx $0.00 NETx $0.00",
+    "poolText": "Merchant Reward Pool 4% Promo $471.56 tUSDC 4% of every sale feeds the pool 27 draws 35% Free 100% 35% NVDAx / NETx 30% Shielded 100% on-chain via MagicBlock Free Ephemeral VRF",
+    "bodyFont": "Geist, \"Geist Fallback\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "bodyBg": "rgb(255, 255, 255)",
+    "h1Font": "\"DM Sans\", \"DM Sans Fallback\", Geist, \"Geist Fallback\", -apple-system, sans-serif",
+    "h1Weight": "500"
+  },
+  "reducedMotionCheck": {
+    "mediaMatches": true,
+    "pingAnimationDuration": "1e-05s"
+  },
+  "taps": [
+    {
+      "tapIndex": 1,
+      "wallMs": 904,
+      "outcome": "normal_paid",
+      "stockTicker": null,
+      "receiptLabel": "Receipt #TM-0001",
+      "hasQrSvg": true,
+      "explorerHref": "https://explorer.solana.com/address/9qZpYB6s3rUXqq7a783vKw3ktVHLTsDysrP1sPFDsLDW?cluster=devnet",
+      "latencyText": "668 ms",
+      "vrfRoll": 97,
+      "stageSnippet": "Iced Latte · $5.00 · No Wallet Pop-up $5.00 PAID PRIVATELY Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $20.00 tUSDC NVDAx $0.00 NETx $0.00 Paid Privately · $5.00 +$0.20 added to Merchant Reward Pool Order Again / Tap Again or tap any me",
+      "receiptSnippet": "TAPMAYBE CAFE • SOLANA DEVNET #TM-0001 · 22:15:39 668 ms Item (Iced Latte) $5.00 Pool Contribution (4%) +$0.20 Platform Fee (1%) $0.05 TOTAL PAID $5.00 (Shielded) Intel TDX Shielded Roll #97/100 · a9fa5979 On-Chain VRF Proof nSUQQ...VcMKi Verify VRF on Explorer",
+      "cardBalanceText": "Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $20.00 tUSDC NVDAx $0.00 NETx $0.00",
+      "poolText": "Merchant Reward Pool 4% Promo $471.76 tUSDC +$0.20 added 4% of every sale feeds the pool 28 draws 35% Free 100% 35% NVDAx / NETx 30% Shielde"
+    },
+    {
+      "tapIndex": 2,
+      "wallMs": 511,
+      "outcome": "normal_paid",
+      "stockTicker": null,
+      "receiptLabel": "Receipt #TM-0002",
+      "hasQrSvg": true,
+      "explorerHref": "https://explorer.solana.com/address/9qZpYB6s3rUXqq7a783vKw3ktVHLTsDysrP1sPFDsLDW?cluster=devnet",
+      "latencyText": "358 ms",
+      "vrfRoll": 83,
+      "stageSnippet": "Matcha Latte · $6.00 · No Wallet Pop-up $6.00 PAID PRIVATELY Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $14.00 tUSDC NVDAx $0.00 NETx $0.00 Paid Privately · $6.00 +$0.24 added to Merchant Reward Pool Order Again / Tap Again or tap any ",
+      "receiptSnippet": "TAPMAYBE CAFE • SOLANA DEVNET #TM-0002 · 22:15:41 358 ms Item (Matcha) $6.00 Pool Contribution (4%) +$0.24 Platform Fee (1%) $0.06 TOTAL PAID $6.00 (Shielded) Intel TDX Shielded Roll #83/100 · b69539e8 On-Chain VRF Proof TkahY...jT4zg Verify VRF on Explorer",
+      "cardBalanceText": "Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $14.00 tUSDC NVDAx $0.00 NETx $0.00",
+      "poolText": "Merchant Reward Pool 4% Promo $472.00 tUSDC +$0.24 added 4% of every sale feeds the pool 29 draws 35% Free 100% 35% NVDAx / NETx 30% Shielde"
+    },
+    {
+      "tapIndex": 3,
+      "wallMs": 1091,
+      "outcome": "stock_bonus",
+      "stockTicker": "NVDAx",
+      "receiptLabel": "Receipt #TM-0003",
+      "hasQrSvg": true,
+      "explorerHref": "https://explorer.solana.com/address/9qZpYB6s3rUXqq7a783vKw3ktVHLTsDysrP1sPFDsLDW?cluster=devnet",
+      "latencyText": "1.00 s",
+      "vrfRoll": 58,
+      "stageSnippet": "Butter Croissant · $4.00 · No Wallet Pop-up $4.00 +$0.50 NVDAx Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $10.00 tUSDC NVDAx $0.50 NETx $0.00 NVDAx NVIDIA Corp. VRF #58 +$0.50 NVDAx BONUS ADDED! Delivered via Magic ATA · 0 SOL rent (0.",
+      "receiptSnippet": "TAPMAYBE CAFE • SOLANA DEVNET #TM-0003 · 22:15:43 1.00 s Item (Croissant) $4.00 TOTAL PAID $4.00 REWARD: +$0.50 NVDAx (NVIDIA Corp.) via Magic ATA +0.003571 NVDAx · 0 SOL rent Intel TDX Shielded Roll #58/100 · 121ed21c On-Chain VRF Proof 3Khf1...eurMF Verify VRF on Explorer",
+      "cardBalanceText": "Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $10.00 tUSDC NVDAx $0.50 NETx $0.00",
+      "poolText": "Merchant Reward Pool 4% Promo $472.16 tUSDC +$0.16 added 4% of every sale feeds the pool 30 draws 35% Free 100% 35% NVDAx / NETx 30% Shielde"
+    },
+    {
+      "tapIndex": 4,
+      "wallMs": 1109,
+      "outcome": "stock_bonus",
+      "stockTicker": "NETx",
+      "receiptLabel": "Receipt #TM-0004",
+      "hasQrSvg": true,
+      "explorerHref": "https://explorer.solana.com/address/9qZpYB6s3rUXqq7a783vKw3ktVHLTsDysrP1sPFDsLDW?cluster=devnet",
+      "latencyText": "1.04 s",
+      "vrfRoll": 53,
+      "stageSnippet": "Iced Latte · $5.00 · No Wallet Pop-up $5.00 +$0.50 NETx Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $5.00 tUSDC NVDAx $0.50 NETx $0.50 NETx Cloudflare, Inc. VRF #53 +$0.50 NETx BONUS ADDED! Delivered via Magic ATA · 0 SOL rent (0.004347",
+      "receiptSnippet": "TAPMAYBE CAFE • SOLANA DEVNET #TM-0004 · 22:15:46 1.04 s Item (Iced Latte) $5.00 TOTAL PAID $5.00 REWARD: +$0.50 NETx (Cloudflare, Inc.) via Magic ATA +0.004347 NETx · 0 SOL rent Intel TDX Shielded Roll #53/100 · cb452c74 On-Chain VRF Proof 46vqN...PTzhC Verify VRF on Explorer",
+      "cardBalanceText": "Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $5.00 tUSDC NVDAx $0.50 NETx $0.50",
+      "poolText": "Merchant Reward Pool 4% Promo $472.36 tUSDC +$0.20 added 4% of every sale feeds the pool 31 draws 35% Free 100% 35% NVDAx / NETx 30% Shielde"
+    },
+    {
+      "tapIndex": 5,
+      "wallMs": 471,
+      "outcome": "free_rebate",
+      "stockTicker": null,
+      "receiptLabel": "Receipt #TM-0005",
+      "hasQrSvg": true,
+      "explorerHref": "https://explorer.solana.com/address/9qZpYB6s3rUXqq7a783vKw3ktVHLTsDysrP1sPFDsLDW?cluster=devnet",
+      "latencyText": "325 ms",
+      "vrfRoll": 13,
+      "stageSnippet": "Matcha Latte · $6.00 · No Wallet Pop-up $6.00 $0.00 100% FREE Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $30.00 tUSDC NVDAx $0.50 NETx $0.50 INSTANT REBATE WON · VRF ROLL #13 100% FREE — COVERED BY MERCHANT POOL! Merchant received $6.0",
+      "receiptSnippet": "TAPMAYBE CAFE • SOLANA DEVNET #TM-0005 · 22:15:50 325 ms Item (Matcha) $6.00 Instant Rebate -$6.00 TOTAL PAID $0.00 Intel TDX Shielded Roll #13/100 · 31ef2664 On-Chain VRF Proof 2HDiX...S3X4e Verify VRF on Explorer",
+      "cardBalanceText": "Shielded Checkout Ready + Top Up Test USDC JUDGE DEMO CARD · DEVNET $30.00 tUSDC NVDAx $0.50 NETx $0.50",
+      "poolText": "Merchant Reward Pool 4% Promo $466.36 tUSDC -$6.00 rebate 4% of every sale feeds the pool 32 draws 35% Free 100% 35% NVDAx / NETx 30% Shield"
+    }
+  ],
+  "outcomesObserved": {
+    "free_rebate": true,
+    "stock_bonus": true,
+    "normal_paid": true
+  },
+  "menuSwitchChecks": {
+    "matcha": "Tap Virtual Card — Pay $6.00",
+    "croissantFromReveal": "Tap Virtual Card — Pay $4.00",
+    "icedLatte": "Tap Virtual Card — Pay $5.00"
+  },
+  "topUpCheck": {
+    "before": 5,
+    "after": 30,
+    "delta": 25,
+    "elapsedMs": 3114
+  },
+  "proofDrawerCheck": {
+    "expanded": true,
+    "hasProgramId": true,
+    "hasRelayer": true,
+    "hasFeeVault": true,
+    "hasRewardPool": true,
+    "hasNvdaxNvidia": true,
+    "hasNetxCloudflare": true,
+    "explorerLinkCount": 9
+  },
+  "l1AnchorCheck": {
+    "anchored": true,
+    "explorerUrl": "https://explorer.solana.com/tx/nsb9TKrepRcjT3CoXFMPGXTaSMSqbiLnM1R1TLAkvEfUXfvngJAvRuhDxDW9YLPDmzfy1X136pk4ZYbpqKSh78B?cluster=devnet",
+    "receiptLabel": "Receipt #TM-0005",
+    "waitedMs": 2136
+  },
+  "walletModalCheck": {
+    "visible": true,
+    "wrapperBg": "rgb(255, 255, 255)",
+    "wrapperBorderRadius": "32px",
+    "titleColor": "rgb(10, 13, 18)",
+    "backdropBg": "rgba(10, 13, 18, 0.22)",
+    "isLightModeWhite": true
+  },
+  "screenshots": [
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-idle-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-idle-1280.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-idle-mobile-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-outcome-normal-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-outcome-stock-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-outcome-free-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-proof-drawer-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/pos-wallet-modal-1440.png"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageExceptions": [],
+  "networkFailures": [],
+  "finishedAtIso": "2026-12-16T15:15:55.815Z"
+}

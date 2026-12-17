@@ -1,0 +1,261 @@
+{
+  "baseUrl": "http://127.0.0.1:3096",
+  "cdpHttp": "http://127.0.0.1:9296",
+  "startedAtIso": "2026-12-16T18:24:45.417Z",
+  "steps": {
+    "customerPay": {
+      "gridChildren": 2,
+      "selectedItemText": "Iced Latte Popular House espresso & cold oat milk $5.00",
+      "hasCard25": true,
+      "emptyReceiptVisibleOnMain": false,
+      "payBtnTop": 390,
+      "payBtnBottom": 446,
+      "payBtnAboveFold": true
+    },
+    "customerPaid": {
+      "outcome": "normal_paid",
+      "hasExplorerLink": true,
+      "sectionPreview": "TapMaybe Card · $20.00 + Add $25 Paid $5.00 Instant private payment complete · Your tap boosted the community reward pool. +$0.20 added to reward pool #TM-0001 · 1.07 s Anchoring... Receipt & Proof Explorer Order Again V",
+      "clientRoundtripMs": 1263
+    },
+    "customerDrawer": {
+      "receipt": {
+        "receiptText": "TAPMAYBE CAFE • SOLANA DEVNET #TM-0001 · 01:24:48 1.07 s Item (Iced Latte) $5.00 Pool Contribution +$0.20 Platform Fee $0.05 TOTAL PAID $5.00 Intel TDX PER VRF Roll #79/100 · 2b11dad0 On-Chain Proof 2",
+        "explorerHref": "https://explorer.solana.com/address/93Ux2VaN2KKWGqqBJpPrXf3EwZfrCuuCmE5S6AJrpugj?cluster=devnet"
+      },
+      "stack": {
+        "hasIntelTdx": true,
+        "hasFreeVrf": true,
+        "hasMagicAta": true
+      }
+    },
+    "customerWallet": {
+      "hasTotalValue": true,
+      "hasNvda": true,
+      "hasNet": true,
+      "activityRowCount": 1,
+      "hasIcedLatteActivity": true
+    },
+    "merchantPos": {
+      "sidebarWidth": 244,
+      "hasCatalogKeypad": true,
+      "hasCurrentSale": true,
+      "hasCustomCoffeeQuickRing": true,
+      "navItems": [
+        "POS Terminal",
+        "Orders 55",
+        "Treasury $262.59",
+        "Rewards & Catalog"
+      ]
+    },
+    "merchantChargeModal": {
+      "orderId": "ord_50dd7bd9",
+      "payPath": "/pay/ord_50dd7bd9",
+      "title": "$7.50",
+      "hasWaitingStatus": true
+    },
+    "mobilePayIdle": {
+      "orderLabelPresent": true,
+      "payBtnTop": 645,
+      "payBtnBottom": 701,
+      "payBtnAboveFold": true,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    "mobilePayPaid": {
+      "outcome": "free_rebate",
+      "explorerHref": "https://explorer.solana.com/address/93Ux2VaN2KKWGqqBJpPrXf3EwZfrCuuCmE5S6AJrpugj?cluster=devnet",
+      "hasReceiptPaper": true,
+      "clientRoundtripMs": 1174
+    },
+    "merchantPaidModal": {
+      "titleText": "Payment Received — $7.50",
+      "hasAmount750": true,
+      "hasMerchantPayout": true,
+      "hasCustomerReward": true,
+      "hasStartNewSale": true,
+      "explorerHref": "https://explorer.solana.com/address/93Ux2VaN2KKWGqqBJpPrXf3EwZfrCuuCmE5S6AJrpugj?cluster=devnet",
+      "syncLatencyMs": 1241
+    },
+    "merchantOrders": {
+      "table": {
+        "rowCount": 6,
+        "firstRowText": "#ord_50dd7bd9 Custom Coffee $7.50 Paid 100% Free Just now"
+      },
+      "drawer": {
+        "hasOrderDetails": true,
+        "hasSettlementBreakdown": true,
+        "hasVrfProof": true,
+        "hasExplorerLink": true
+      }
+    },
+    "merchantTreasury": {
+      "hasAvailableBalance": true,
+      "hasPayoutForm": true,
+      "hasRewardPool": true,
+      "hasVaults": true
+    },
+    "merchantRewards": {
+      "hasStoreProfile": true,
+      "hasMenuCatalog": true,
+      "hasLaunchDemoCampaign": true,
+      "hasSustainableCafeCampaign": true,
+      "hasPublishBtn": true
+    }
+  },
+  "layoutAudits": [
+    {
+      "viewName": "v3-customer-pay-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-customer-paid-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-customer-drawer-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-customer-wallet-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-merchant-pos-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-merchant-charge-modal-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-mobile-pay-idle-390",
+      "expectedMaxWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-mobile-pay-paid-390",
+      "expectedMaxWidth": 390,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1258,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-merchant-paid-modal-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-merchant-orders-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-merchant-treasury-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1425,
+      "scrollHeight": 995,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    },
+    {
+      "viewName": "v3-merchant-rewards-1440",
+      "expectedMaxWidth": 1440,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1425,
+      "scrollHeight": 901,
+      "overflowX": false,
+      "blurCount": 0,
+      "blurNodes": []
+    }
+  ],
+  "screenshots": [
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-customer-pay-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-customer-paid-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-customer-drawer-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-customer-drawer-stack-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-customer-wallet-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-merchant-pos-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-merchant-charge-modal-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-mobile-pay-idle-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-mobile-pay-paid-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-merchant-paid-modal-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-merchant-orders-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-merchant-treasury-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v3-merchant-rewards-1440.png"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageExceptions": [],
+  "networkFailures": [],
+  "passed": true,
+  "finishedAtIso": "2026-12-16T18:25:12.206Z"
+}

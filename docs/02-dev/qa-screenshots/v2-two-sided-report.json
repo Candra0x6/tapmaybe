@@ -1,0 +1,116 @@
+{
+  "baseUrl": "http://127.0.0.1:3097",
+  "cdpHttp": "http://127.0.0.1:9297",
+  "startedAtIso": "2026-12-16T16:33:42.339Z",
+  "tab1MerchantInitial": {
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "scrollHeight": 944,
+    "overflowX": false,
+    "blurEls": 0,
+    "revenueStr": "$245.76\ntUSDC",
+    "revenueNum": 245.76,
+    "settledOrders": 52,
+    "poolStr": "$544.06\ntUSDC",
+    "poolNum": 544.06,
+    "hasIdleQuickBill": true
+  },
+  "orderCreated": {
+    "orderId": "ord_5821c72b",
+    "payHref": "http://127.0.0.1:3097/pay/ord_5821c72b",
+    "qrWidth": 200,
+    "qrHeight": 200,
+    "stageHasAmount": true,
+    "scrollWidth": 1425,
+    "innerWidth": 1440
+  },
+  "tab2MobileIdle": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollWidth": 390,
+    "scrollHeight": 844,
+    "overflowX": false,
+    "blurEls": 0,
+    "shopName": "TapMaybe Cafe",
+    "hasBillAmount": true,
+    "hasDemoCard": true,
+    "balanceMatches": [
+      "$7.50\ntUSDC",
+      "$25.00\ntUSDC"
+    ],
+    "payBtnText": "Tap Virtual Card — Pay $7.50",
+    "payBtnRect": {
+      "x": 32,
+      "y": 566.9375,
+      "width": 326,
+      "height": 56,
+      "top": 566.9375,
+      "right": 358,
+      "bottom": 622.9375,
+      "left": 32
+    }
+  },
+  "tab2MobilePaid": {
+    "outcome": "stock_nvdax",
+    "vrfRoll": 62,
+    "explorerUrl": "https://explorer.solana.com/tx/2UfuGRpFgaxGwv2nrDUqo1zQ8UwvkxNQU1UvNWWRCqya61uk3ZETrDQSkmnj5NQKZyQacrBX84mgc83XEAiJe65q?cluster=devnet",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "scrollHeight": 1191,
+    "proofBadge": "L1 Proof Anchored",
+    "overflowX": false,
+    "blurEls": 0,
+    "tapDurationMs": 1758
+  },
+  "tab1MerchantPaid": {
+    "stageHeadingDetected": true,
+    "explorerUrl": "https://explorer.solana.com/address/EHELHuXfPLq627Rs99UbLvbog7FjZQ3n1acjddanTS7R?cluster=devnet",
+    "revenueStr": "$252.89\ntUSDC",
+    "revenueNum": 252.89,
+    "settledOrders": 53,
+    "ledgerHasPaid": true,
+    "revUpdated": true,
+    "stageHasMerchantProtected": true,
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "overflowX": false,
+    "syncLatencyMs": 2015
+  },
+  "syncLatencyMs": 2015,
+  "economicsToggle": {
+    "realCafeTx": "https://explorer.solana.com/tx/22ddXF31Qxwokmxjfc3bK6ExUSMxyd3MmJ5ePgvx2m6WuMivkfyUWhU9MasyFzVcSJinS6eLMpEKi1E6yTQPFhTS?cluster=devnet",
+    "restoreDemoTx": "https://explorer.solana.com/tx/23oBYHEmzSa3WRwH7mjryscXDKSYxmJ84RXLv6pCo9QoVQPjTuRritkt2ZjQuKTNNMJ5j67f1SAgwNwayxUfdNwx?cluster=devnet",
+    "finalBadge": "35% / 35% / 30%"
+  },
+  "customerWithdraw": {
+    "asset": "NVDAx",
+    "explorerUrl": "https://explorer.solana.com/tx/e1mBoK6qfnbZeTcM81g1LVa9idohNxBm5Hg1JyBCmEw3qJCc9rLYj8zVHDZKGuf2nxQXNRd3uHz3eNNmyua3yQR?cluster=devnet",
+    "linkText": "View L1 TX on Solana Explorer",
+    "bannerText": "Withdrew 0.003571 NVDAx to Devnet L1 ✓ Magic ATA → Devnet L1 · Sent to 2JMA...1SfE View L1 TX on Solana Explorer e1mBo...a3yQR",
+    "modalOverflowX": false,
+    "viewportOverflowX": false,
+    "modalRect": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "top": 0,
+      "right": 1440,
+      "bottom": 900,
+      "left": 0
+    }
+  },
+  "screenshots": [
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v2-merchant-qr-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v2-mobile-pay-idle-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v2-mobile-pay-paid-390.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v2-merchant-paid-1440.png",
+    "/home/cn/Storage/Projects/Competition/Web3/Solana/Tapun/docs/02-dev/qa-screenshots/v2-portfolio-modal-1440.png"
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageExceptions": [],
+  "networkFailures": [],
+  "passed": true,
+  "finishedAtIso": "2026-12-16T16:34:10.458Z"
+}
