@@ -1,0 +1,17 @@
+node_modules
+**/node_modules
+apps/web/.next
+apps/web/out
+apps/web/tsconfig.tsbuildinfo
+target
+programs
+tests
+docs
+.git
+.tapmaybe-keys
+.env
+.env.*
+apps/web/.env
+apps/web/.env.*
+scripts/devnet/deployment.json
+*.log
