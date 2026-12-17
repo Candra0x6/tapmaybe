@@ -1,0 +1,228 @@
+{
+  "cluster": "devnet",
+  "programId": "HgVKBsXiVjnfpFVcGrsEtq2diaGweK8ptg6vVTLzPYKd",
+  "authority": "xXWLoU5gFv1SQJ1sM6sSjhD6vW7xFXE4EwtwiMGwC5X",
+  "merchantWallet": "BXdYiWqNiJU9a1WukxJgfRN34KvpRF3k24AoqhrSSUex",
+  "platformFeeAccount": "eqoZrZJx8x5CQsdoboCu3rwANcqXbgh4LppjgGbcKhK",
+  "poolOwner": "5KmjtrffLDoL7vpMxvzFHjhgpKEYQugkzCcNgrfduW4b",
+  "escrowOwner": "8nMqzo9RbDUJx951EPdQBNqMeoSZYuxV1yvUkzwvbFsL",
+  "faucetOwner": "xXWLoU5gFv1SQJ1sM6sSjhD6vW7xFXE4EwtwiMGwC5X",
+  "mints": {
+    "usdc": "6gXKT27N9xYSpnHE28Rk7JPfBEVoJedMHaxR5SdRDvDf",
+    "nvdax": "68iWANecyHkkykmoPYrDXNoSgwLFH2BUQjvKePC66MG6",
+    "netx": "A6XjPFG83ckpe5iVxJNPpWEPRGc4MZVvAGqFQFw7Kg9E"
+  },
+  "rails": {
+    "tee_per": {
+      "seedTag": 0,
+      "validator": "MTEWGuqxUpYZGFJQcp8tLN7x5v9BSeoFHYWQQ3n3xzo",
+      "rpcUrl": "https://devnet-tee.magicblock.app",
+      "merchantConfigPda": "DuNfk5bUi34o34nzFhc5YFXJdyusCrYmC1EPC7dFHbp3",
+      "rewardPoolPda": "6L4Je8H3Ro47q8qvHBnWEYZpnwune2VoYqTinmCNRo9u",
+      "vaultAuthorityPda": "3o8fKsKEb7W2oEMPCubfWefpc8Fc8d6WKrVX81de1j22",
+      "erFeePayerPda": "DGMhXR4PgNDEThQDSRnVdav4TsBKhXdSsrCTfxeEERZq",
+      "escrowUsdcAta": "CBKD9nk9DAkESrBQXXzLwK3fe8wAZbewpNGEFJjns2Pr",
+      "rewardPoolUsdcAta": "GZfYrcpiKDU78ztAa9YM7EFVY2j6a6zaaZQVZ2qo4nVt",
+      "merchantUsdcAta": "56c76tsocmbVqxMeEMzckakfxXUUvED7QyVYd9zWYrp7",
+      "feeVaultUsdcAta": "25hcBJWuGZqsocaYnKMPv5nyZ8ftJYYTwfwyG5CKh8Hi",
+      "nvdaxVaultAta": "HsGnqrjjzQrs9QrDF49X8ZLRbkzQPgqHBYgokU461APN",
+      "netxVaultAta": "9NtPVQtJ51oNUcNmjgfiSbuRq5fnHyZ9jBgsFs63Lads",
+      "faucetUsdcAta": "EGc8S8wbjhb98bT4ojxawEnhhsndsFZMUhY3f5GAoZ1e"
+    },
+    "er_asia": {
+      "seedTag": 1,
+      "validator": "MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57",
+      "rpcUrl": "https://devnet-as.magicblock.app",
+      "merchantConfigPda": "5zkpFYNKv59BCTkwF9sXvoNyiJCBMxnYMMW95BfcKcCC",
+      "rewardPoolPda": "Bd59CF7VEwpLb4cs5RcJvhtspGVpZNMcmMJRQE1apj89",
+      "vaultAuthorityPda": "DxDRh3KbNrifPDsVxj2GEwPkpvTyy6nsPKySEPTUnrc1",
+      "erFeePayerPda": "4cwTq5iRx9zPKX9Sy625ggg7tT5LAGWLqJJFHgkh9d4F",
+      "escrowUsdcAta": "77MD1a6RL4EPsAVygHUw1n937jF6jYxwjFFCBv8mvznS",
+      "rewardPoolUsdcAta": "7t44HWVgUTFTXfmMCapg8BHv6DTDWztrPTH9f6HhqFVZ",
+      "merchantUsdcAta": "56c76tsocmbVqxMeEMzckakfxXUUvED7QyVYd9zWYrp7",
+      "feeVaultUsdcAta": "25hcBJWuGZqsocaYnKMPv5nyZ8ftJYYTwfwyG5CKh8Hi",
+      "nvdaxVaultAta": "ErRVHeDLDY9AhyW4KNH5kBuyogEiAuRHn11gBGLwFg4G",
+      "netxVaultAta": "xXczEUzx8BLTZ8k36uqfSWrg36XovsLHrgTMq7Y5EJe",
+      "faucetUsdcAta": "37sE68w6W9HAEcA6VBQGNTYc28TK14eTr3fZTdQCaR83"
+    },
+    "devnet_l1": {
+      "seedTag": 2,
+      "validator": null,
+      "rpcUrl": "https://rpc.magicblock.app/devnet",
+      "merchantConfigPda": "HHx958eiNS7RAgqCxMu9RXtqXarzSZCQHAc3d2DyYUAH",
+      "rewardPoolPda": "EMkMtiHswTFLKS5Ai28SBhF5PsVXDLv7mtYEGKtCPPvL",
+      "vaultAuthorityPda": "66BhJtYMUoNcLzDUw8jWFh8ruVNetS6EFA896HScqXsu",
+      "erFeePayerPda": "CzWK5UPGDWA6KTYqV9vrDiK8kekCktNHz1ndfetTwud6",
+      "escrowUsdcAta": "4gAK9kS1YDirq2jaQEHUpPpFigJXxoBvfiuCmjPHejea",
+      "rewardPoolUsdcAta": "CnGmG3G3P41Ka1VXw8betd2ah9uRtLxdUMtoFWVejydk",
+      "merchantUsdcAta": "56c76tsocmbVqxMeEMzckakfxXUUvED7QyVYd9zWYrp7",
+      "feeVaultUsdcAta": "25hcBJWuGZqsocaYnKMPv5nyZ8ftJYYTwfwyG5CKh8Hi",
+      "nvdaxVaultAta": "6uRwj5HB6KJ3YGtzTaL4WtnhZ4UaG1d4WZRPPagd2DcH",
+      "netxVaultAta": "6yp1JAnGeBy39QHdpn7Ket4WQFznAmqSb23mwohLbhdf",
+      "faucetUsdcAta": "8VbpKM1AzG3ZT3P36i9ho65a3u3nAbEkS8UWbA8fLUUG"
+    }
+  },
+  "demoCards": [
+    {
+      "index": 0,
+      "walletAddress": "53mZhC8Dntk7ekdyszrNH2fAFwKgQRAXEaMTJGNTPpzk",
+      "usdcAta": "Gr7wormWUTB5cZLEd5WMFpkWdX4c8JGyVheDU9SDTs5s",
+      "sessions": {
+        "tee_per": "3npkDq5zGU3keGxWnuJXG89evSWt2j24pUrsDmKaBg7q",
+        "er_asia": "2nYZtRiyArkV1juSxRQzji8GPLqB9UpciE2LNm9BXg4x",
+        "devnet_l1": "tqxP2xcn64HxcgjwWDBkYTdsmhm4TZfjwrLH2hQJa9B"
+      }
+    },
+    {
+      "index": 1,
+      "walletAddress": "EcSkp1pg39oztsquMdiruFijSwgGcymMBvR68Q5UkwbW",
+      "usdcAta": "G3DXG216w6Fz3f9NZ1LFvrxCFT2rV7HesAcXvBEwGdwb",
+      "sessions": {
+        "tee_per": "9BBHd1e3MB6ZcVL4MP85dCUy7b3eFCsbb6m29GKm9raA",
+        "er_asia": "785bSm9AhNrByt3pKXs7sR4G2Cxu5XRF8az4spWHVDYt",
+        "devnet_l1": "ELrrYuzvrg8U7Lt7kVAdxaCFrykVezq6giVJCjHn28Sp"
+      }
+    },
+    {
+      "index": 2,
+      "walletAddress": "J73WpdVmLiSqXW3NSVooEmkJ97M7D9fRDwsdFt7jJ3k7",
+      "usdcAta": "DkJKh73WWCKdzeJhaEFP6dLcyWte6Zg5CWXWsZqVd4a3",
+      "sessions": {
+        "tee_per": "4MLjyGUfnmTuKcTbvQPiKLjKfwZHhR4xsbHnLYWLB6EC",
+        "er_asia": "ErqxA6KYnyvKLQ4n3gcWKUeLDxqddUVxTzztajT7KHMD",
+        "devnet_l1": "9DSfwDve2ZBpYCxRZjGXKaGJS1Wi1p6odLws5aM8aGYR"
+      }
+    },
+    {
+      "index": 3,
+      "walletAddress": "4s327bnJy9s8jtSBMY5CnxHtYQWAW2zbDA1podKLBCjW",
+      "usdcAta": "9MGhj8osZG2go9AdoPqMvZHasSyDEH7awpj7BMPjiF4a",
+      "sessions": {
+        "tee_per": "9qZpYB6s3rUXqq7a783vKw3ktVHLTsDysrP1sPFDsLDW",
+        "er_asia": "Fqx6k84xqCgtN3qakjbADiYC4EpmotnmQwGDYn1rxvuX",
+        "devnet_l1": "EYiSwqkqxVeqYsS2xbGPJ1NBJ31ziW5QsA2uFeNj52Bg"
+      }
+    },
+    {
+      "index": 4,
+      "walletAddress": "GfQ94ERzU5GostK4QJRm85kwqZQ2o5DyRrBbHp9KX4K4",
+      "usdcAta": "GhDVVCtwbnUcPx63sDWZ3Y2VJWPVfY1T3KBEjeN7uuEG",
+      "sessions": {
+        "tee_per": "J9kg4bQiHwn139tR3FHZWh975BouSPMVCcVLamyUMu4x",
+        "er_asia": "BUh6BSgUhU6ATvCGf8DksWhiJGC1CseHbPRXix9qkYo7",
+        "devnet_l1": "GmgUuKnabESvHfmyNB2dbbSKx7j6cVnMjzxdHt4hqP8"
+      }
+    },
+    {
+      "index": 5,
+      "walletAddress": "3jZemfKtXjLgKp2PpUNYxxt5BR3hKAYxF6zHP3YE1uuv",
+      "usdcAta": "9WEiveB472gCRspbM4mgzQPgtDbAfejCt96zgqyHH799",
+      "sessions": {
+        "tee_per": "62Wi7Vg8nb1J9Zu1JD5ZeKZPezpLhtZ4eNyWnm5mJ7ob",
+        "er_asia": "Hfr6cKXtNpux5HLoRQYRXP2RoRwB2s4dgLmibSjv4yKZ",
+        "devnet_l1": "4q5jvWA9vEMawjm1y9wbHuF9kKMSWr79PEkS5vbp7JP4"
+      }
+    },
+    {
+      "index": 6,
+      "walletAddress": "7v3KmohyZ6XgAnpNom3y4ayYtzQGnsmbaXJNf6p9dwQv",
+      "usdcAta": "HZ1iFffwiHU6qQWCdDCtVzUAADLyybBZivGWg1RTU2qG",
+      "sessions": {
+        "tee_per": "5HviqNFvZ9ZRbZxuaXZu84fkUqfPYTgovHJYQiA8MaPF",
+        "er_asia": "6dEmNhYHZhyMrH1vbTLvTt6H7TcSCVS6dfuePxWsKw5X",
+        "devnet_l1": "A2zgTvSEMxUkTQyXFRTCEXx3rcejTfhKKvWsYvLg9CKV"
+      }
+    },
+    {
+      "index": 7,
+      "walletAddress": "CF6Z6vCHcu2tHRryoUyqPtEQi7Ui9J1CNWPPB2aRE3RK",
+      "usdcAta": "8jMJXsj6f2TefhxfM2hpBb67ahKHZB1fCHicQpZhqSHa",
+      "sessions": {
+        "tee_per": "EHqGqUhEH7YDbLaKJW3TXMK2kEBNqS7EKDsZDaZfijYZ",
+        "er_asia": "BS7whj1uHhfakF8EpybDcKbpUt1hJwMpWMQrN2N4dned",
+        "devnet_l1": "6jZ3yjSD9Nz3aHhmrwn23HYNgCJQPK6hn6vWzUJQvW7i"
+      }
+    },
+    {
+      "index": 8,
+      "walletAddress": "FzJeQNZZTAQwHwY78EF5Z4mmZmYvGnXm5XfPahdnuxmq",
+      "usdcAta": "5oewZ35D7uZZfAJ2teCjSPQspgRR2evvaSQti6ZKe8S",
+      "sessions": {
+        "tee_per": "BDCfFrivoaup6BTPQzxPSVsAHnJsburAu1CKjWSTDCJE",
+        "er_asia": "FweEGBHd1WJdUE9U9p7mMJWSoQrQZFiFftqNjLrGGMB9",
+        "devnet_l1": "6Y3uLuuDgygqDewHC9qzZu6Sax5DC1sQGjTczzE2zu9J"
+      }
+    },
+    {
+      "index": 9,
+      "walletAddress": "2gymnYr5oKFhjMXx5EBMpZQTZ2C85eHxBoSRArNShafw",
+      "usdcAta": "4fx2JrP5Go6jatA6MZhXLMsDLjSntVx9nqodpmcjacxq",
+      "sessions": {
+        "tee_per": "6wXLdUoK24qRzeyxCU42Aw2hGEtBciueVJoScbte3bp7",
+        "er_asia": "567xHLRQbGaHCuXoDyHhdCGELeoNB5bVX1z9gDQfGNLc",
+        "devnet_l1": "DerB3GVPRuHw3dAt48mbvN9dJify4wfzs9sPu94skYXf"
+      }
+    },
+    {
+      "index": 10,
+      "walletAddress": "2JMAAP6DCACyAPCL9LBAiosHt6mTHSfDjpFpsq9j1SfE",
+      "usdcAta": "7sKFqR5u5daHvai4TNUDGzUTh2Upm2dLAPqcEKaFATDP",
+      "sessions": {
+        "tee_per": "EHELHuXfPLq627Rs99UbLvbog7FjZQ3n1acjddanTS7R",
+        "er_asia": "5tFtX2fHhdgTjs3zCHV2o3H4DQ4UPCRJmu7xH34j56Ry",
+        "devnet_l1": "GcCxaA2WN6281oXBKeMkr3u1RHDKm1QkudeRPoSNVk3h"
+      }
+    },
+    {
+      "index": 11,
+      "walletAddress": "9a6WjFRouS59hqPu2trntc1UcFyDvgmgZDRMMnf62c7u",
+      "usdcAta": "G46mtYrYd6MMvaRa5G6afczk9ckqxGJjZyTorc4fGPj7",
+      "sessions": {
+        "tee_per": "7Dq6RmQQCr2xWFfaeTgkwaV3nJuHspuEmvhcp4rshmPF",
+        "er_asia": "9Yq1PQmFt14mzhVi9H1nDmfQSFoxqQcjSgUUEfpghbgs",
+        "devnet_l1": "DxXyZfFcsYzu8e55LzJ1M8eCY2m4s2LcDf9EzUDaopZh"
+      }
+    },
+    {
+      "index": 12,
+      "walletAddress": "Gf1SdYgRRoDWjB7M4ECz7T19bSLop8wxkTH8LNYPZFA3",
+      "usdcAta": "3uNZTc3tUzS5WFZKtVarQVFtyb6nj5AsZdvRAuAxbfDo",
+      "sessions": {
+        "tee_per": "93Ux2VaN2KKWGqqBJpPrXf3EwZfrCuuCmE5S6AJrpugj",
+        "er_asia": "DkUGdyTeQvLSjMjgqEM5vnrtAGnrCkLG98R85Hr2tmGm",
+        "devnet_l1": "DNJRaSBPsmJfiX76abPh8jtgEsfoSByJbLp4DR6vqwuW"
+      }
+    },
+    {
+      "index": 13,
+      "walletAddress": "8UvrzSzzfdUoMWWRusWqufktUU5rxekBJ83CWnxpXG5v",
+      "usdcAta": "EvicC5n5CDHbtBup6x9QeGHbBaZay1M26xUDEiuQyFYS",
+      "sessions": {
+        "tee_per": "7cqrZL9tCHDZGpoGm6HFoG36YCPwjouM9EAtevY13vXx",
+        "er_asia": "3DaupUq8GGwLcVsern1DENG9qYDmmxMDuYgWb6aFvFC6",
+        "devnet_l1": "CZPxDSVnm2KxfUuxrbHSnxftcpQZU2a6m3tVfq75JVxu"
+      }
+    },
+    {
+      "index": 14,
+      "walletAddress": "DcT3nRPYUEeXuz6JCDFA926aSt682JVqpoWr5BwwJ4dX",
+      "usdcAta": "9oeALcRgqHUx4qozpqQ6Sqv8q7mfukise7RpLEhaC5QD",
+      "sessions": {
+        "tee_per": "25YotHHpgk3Dim2P2GGwEhU3Mz155oX26kx2yoyCBBKd",
+        "er_asia": "8dENmH4991aLQpb2pnA2p7FSFbZa7UehX4vc8y7VkLdB",
+        "devnet_l1": "5MugbgudKrvtrxngGxGrHFmmLE6zK3wtVmiAV9P66QZj"
+      }
+    },
+    {
+      "index": 15,
+      "walletAddress": "AdkTjrTReWuxbLyyXZKpy5t4PvfSWjcHc42hXsJR818K",
+      "usdcAta": "CWHxb8c3ZaR17KJahhSE6Hv3dZbTtC43XeRuXuj9gGJs",
+      "sessions": {
+        "tee_per": "AxpLJ98an2M34rJxJuTxeHfu249zHAGBL5w11iF5DwFh",
+        "er_asia": "HCCAT4yoQwiEEvukgokMS9Do5JGKt2X4uYuKEiy32drG",
+        "devnet_l1": "Evijwz3JrQKyygJud8z31EUjgEaSHh8N6gB65s2U97a5"
+      }
+    }
+  ],
+  "deployedAtIso": "2026-12-16T14:46:35.618Z"
+}
